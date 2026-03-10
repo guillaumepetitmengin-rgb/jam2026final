@@ -1,0 +1,3874 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>JAM Session — 13 mars 2026</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%; height: 100%;
+  background: #000;
+  overflow: hidden;
+  font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+.page {
+  display: none;
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  color: #FFE600;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.page.active {
+  display: flex;
+}
+
+/* ── INDEX ── */
+.page-header {
+  padding: 28px 30px 14px;
+  border-bottom: 2px solid #FFE600;
+  flex-shrink: 0;
+}
+.header-title {
+  font-size: 36px;
+  font-weight: 800;
+  color: #FFE600;
+  letter-spacing: 1px;
+}
+.header-sub {
+  font-size: 18px;
+  color: #CCBB00;
+  margin-top: 4px;
+}
+.index-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 20px 20px;
+  -webkit-overflow-scrolling: touch;
+}
+.index-row {
+  display: flex;
+  align-items: center;
+  padding: 7px 0;
+  border-bottom: 1px solid #1a1a1a;
+  gap: 10px;
+}
+.timeslot {
+  background: #222;
+  color: #FFE600;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 5px;
+  min-width: 52px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.songnum {
+  color: #555;
+  font-size: 13px;
+  min-width: 52px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.index-artist {
+  color: #CCBB00;
+  font-size: 16px;
+  min-width: 190px;
+  flex-shrink: 0;
+}
+.index-title {
+  color: #FFE600;
+  font-size: 17px;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+  flex: 1;
+  -webkit-tap-highlight-color: rgba(255,230,0,0.2);
+}
+.index-title:active {
+  opacity: 0.7;
+}
+
+/* ── SONG SLIDE ── */
+.song-header {
+  display: flex;
+  align-items: center;
+  padding: 16px 20px 10px;
+  gap: 14px;
+  flex-shrink: 0;
+  border-top: 7px solid #FFE600;
+}
+.song-badge {
+  background: #FFE600;
+  color: #000;
+  font-size: 22px;
+  font-weight: 800;
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.song-info { flex: 1; }
+.song-artist { color: #CCBB00; font-size: 17px; }
+.song-title { color: #FFE600; font-size: 24px; font-weight: 800; line-height: 1.2; }
+.slide-counter {
+  color: #CCBB00;
+  font-size: 15px;
+  flex-shrink: 0;
+  align-self: flex-start;
+  margin-top: 4px;
+}
+.separator {
+  height: 2px;
+  background: #FFE600;
+  margin: 0 20px 0;
+  flex-shrink: 0;
+}
+.lyrics-area {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 24px 10px;
+  -webkit-overflow-scrolling: touch;
+}
+.block { margin-bottom: 0; }
+.block-gap { height: 20px; }
+.empty-line { height: 10px; }
+.lyric-line {
+  font-size: 28px;
+  line-height: 1.6;
+  color: #FFE600;
+  white-space: pre-wrap;
+}
+
+/* ── NAV BAR ── */
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #111;
+  padding: 12px 16px 28px;
+  flex-shrink: 0;
+  gap: 10px;
+  border-top: 2px solid #333;
+  margin-bottom: env(safe-area-inset-bottom, 0px);
+}
+.nav-btn {
+  background: #FFE600;
+  color: #000;
+  border: none;
+  border-radius: 12px;
+  font-size: 19px;
+  font-weight: 700;
+  padding: 16px 0;
+  width: 130px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: rgba(255,230,0,0.3);
+  transition: opacity 0.1s;
+}
+.nav-btn:active { opacity: 0.7; }
+.nav-btn.disabled {
+  background: #333;
+  color: #666;
+  cursor: default;
+}
+.nav-center {
+  flex: 1;
+  max-width: 160px;
+}
+</style>
+</head>
+<body>
+
+
+<div class="page active" id="index">
+  <div class="page-header">
+    <div class="header-title">JAM Session</div>
+    <div class="header-sub">13 mars 2026 &mdash; Portes 19h</div>
+  </div>
+  <div class="index-list">
+    
+    <div class="index-row">
+      <span class="timeslot">19h30</span>
+      <span class="index-artist">Joan Jett</span>
+      <a href="#slide0" class="index-title" onclick="showSlide(&#39;slide0&#39;)">I Love Rock &#39;N Roll</a>
+    </div>
+    <div class="index-row">
+      <span class="songnum">2</span>
+      <span class="index-artist">Damiano David</span>
+      <a href="#slide4" class="index-title" onclick="showSlide(&#39;slide4&#39;)">The First Time</a>
+    </div>
+    <div class="index-row">
+      <span class="songnum">3</span>
+      <span class="index-artist">Vianney</span>
+      <a href="#slide10" class="index-title" onclick="showSlide(&#39;slide10&#39;)">Je m&#39;en vais</a>
+    </div>
+    <div class="index-row">
+      <span class="songnum">4</span>
+      <span class="index-artist">Zaho de Sagazan</span>
+      <a href="#slide15" class="index-title" onclick="showSlide(&#39;slide15&#39;)">La Symphonie des éclairs</a>
+    </div>
+    <div class="index-row">
+      <span class="songnum">5</span>
+      <span class="index-artist">Charlotte Cardin</span>
+      <a href="#slide20" class="index-title" onclick="showSlide(&#39;slide20&#39;)">Feel Good</a>
+    </div>
+    <div class="index-row">
+      <span class="timeslot">20h00</span>
+      <span class="index-artist">Serj Tankian</span>
+      <a href="#slide24" class="index-title" onclick="showSlide(&#39;slide24&#39;)">Sky Is Over</a>
+    </div>
+    <div class="index-row">
+      <span class="songnum">7</span>
+      <span class="index-artist">Coldplay</span>
+      <a href="#slide29" class="index-title" onclick="showSlide(&#39;slide29&#39;)">Yellow</a>
+    </div>
+    <div class="index-row">
+      <span class="songnum">8</span>
+      <span class="index-artist">Ben E. King</span>
+      <a href="#slide33" class="index-title" onclick="showSlide(&#39;slide33&#39;)">Stand by Me</a>
+    </div>
+    <div class="index-row">
+      <span class="songnum">9</span>
+      <span class="index-artist">I AM</span>
+      <a href="#slide36" class="index-title" onclick="showSlide(&#39;slide36&#39;)">L&#39;Empire du côté obscur</a>
+    </div>
+    <div class="index-row">
+      <span class="songnum">10</span>
+      <span class="index-artist">Alicia Keys</span>
+      <a href="#slide47" class="index-title" onclick="showSlide(&#39;slide47&#39;)">Fallin&#39;</a>
+    </div>
+    <div class="index-row">
+      <span class="timeslot">20h30</span>
+      <span class="index-artist">Muse</span>
+      <a href="#slide51" class="index-title" onclick="showSlide(&#39;slide51&#39;)">Panic Station</a>
+    </div>
+    <div class="index-row">
+      <span class="songnum">12</span>
+      <span class="index-artist">The Offspring</span>
+      <a href="#slide54" class="index-title" onclick="showSlide(&#39;slide54&#39;)">Pretty Fly</a>
+    </div>
+    <div class="index-row">
+      <span class="songnum">13</span>
+      <span class="index-artist">The Verve</span>
+      <a href="#slide60" class="index-title" onclick="showSlide(&#39;slide60&#39;)">Lucky Man</a>
+    </div>
+    <div class="index-row">
+      <span class="songnum">14</span>
+      <span class="index-artist">Bob Dylan</span>
+      <a href="#slide66" class="index-title" onclick="showSlide(&#39;slide66&#39;)">Knockin&#39; on Heaven&#39;s Door</a>
+    </div>
+    <div class="index-row">
+      <span class="songnum">15</span>
+      <span class="index-artist">Rolling Stones</span>
+      <a href="#slide68" class="index-title" onclick="showSlide(&#39;slide68&#39;)">Angie</a>
+    </div>
+    <div class="index-row">
+      <span class="timeslot">21h00</span>
+      <span class="index-artist">Alain Souchon</span>
+      <a href="#slide72" class="index-title" onclick="showSlide(&#39;slide72&#39;)">Foule Sentimentale</a>
+    </div>
+    <div class="index-row">
+      <span class="songnum">17</span>
+      <span class="index-artist">No Doubt</span>
+      <a href="#slide78" class="index-title" onclick="showSlide(&#39;slide78&#39;)">Don&#39;t Speak</a>
+    </div>
+    <div class="index-row">
+      <span class="songnum">18</span>
+      <span class="index-artist">Skunk Anansie</span>
+      <a href="#slide84" class="index-title" onclick="showSlide(&#39;slide84&#39;)">Twisted</a>
+    </div>
+    <div class="index-row">
+      <span class="songnum">19</span>
+      <span class="index-artist">System of a Down</span>
+      <a href="#slide90" class="index-title" onclick="showSlide(&#39;slide90&#39;)">Toxicity</a>
+    </div>
+    <div class="index-row">
+      <span class="songnum">20</span>
+      <span class="index-artist">Foo Fighters</span>
+      <a href="#slide94" class="index-title" onclick="showSlide(&#39;slide94&#39;)">Run</a>
+    </div>
+    <div class="index-row">
+      <span class="timeslot">21h30</span>
+      <span class="index-artist">Maneskin</span>
+      <a href="#slide98" class="index-title" onclick="showSlide(&#39;slide98&#39;)">Gossip</a>
+    </div>
+    <div class="index-row">
+      <span class="songnum">22</span>
+      <span class="index-artist">Sepultura</span>
+      <a href="#slide104" class="index-title" onclick="showSlide(&#39;slide104&#39;)">Roots Bloody Roots</a>
+    </div>
+    <div class="index-row">
+      <span class="songnum">23</span>
+      <span class="index-artist">Phil Collins</span>
+      <a href="#slide106" class="index-title" onclick="showSlide(&#39;slide106&#39;)">Easy Lover</a>
+    </div>
+    <div class="index-row">
+      <span class="songnum">24</span>
+      <span class="index-artist">De Palmas</span>
+      <a href="#slide111" class="index-title" onclick="showSlide(&#39;slide111&#39;)">Une Seule Vie</a>
+    </div>
+    <div class="index-row">
+      <span class="songnum">25</span>
+      <span class="index-artist">Rage Against The Machine</span>
+      <a href="#slide114" class="index-title" onclick="showSlide(&#39;slide114&#39;)">Bombtrack</a>
+    </div>
+    <div class="index-row">
+      <span class="timeslot">22h00</span>
+      <span class="index-artist">Pantera</span>
+      <a href="#slide119" class="index-title" onclick="showSlide(&#39;slide119&#39;)">Cowboys from Hell</a>
+    </div>
+  </div>
+</div>
+<div class="page" id="slide0">
+  <div class="song-header">
+    <div class="song-badge">1</div>
+    <div class="song-info">
+      <div class="song-artist">Joan Jett</div>
+      <div class="song-title">I Love Rock &#39;N Roll</div>
+    </div>
+    <div class="slide-counter">1/4</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">I saw him dancin&#39; there by the record machine</div>
+<div class="lyric-line">I knew he must&#39;ve been about 17</div>
+<div class="lyric-line">The beat was goin&#39; strong, playin&#39; my favorite song</div>
+<div class="lyric-line">And I could tell it wouldn&#39;t be long</div>
+<div class="lyric-line">&#39;Til he was with me, yeah, me</div>
+<div class="lyric-line">And I could tell it wouldn&#39;t be long</div>
+<div class="lyric-line">&#39;Til he was with me, yeah, me, singin&#39;</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn disabled">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide1&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide1">
+  <div class="song-header">
+    <div class="song-badge">1</div>
+    <div class="song-info">
+      <div class="song-artist">Joan Jett</div>
+      <div class="song-title">I Love Rock &#39;N Roll</div>
+    </div>
+    <div class="slide-counter">2/4</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">I love rock &#39;n roll</div>
+<div class="lyric-line">So put another dime in the jukebox, baby</div>
+<div class="lyric-line">I love rock &#39;n roll</div>
+<div class="lyric-line">So come and take your time and dance with me</div>
+</div>
+<div class="block-gap"></div>
+<div class="block">
+<div class="lyric-line">He smiled, so I got up and asked for his name</div>
+<div class="lyric-line">&quot;That don&#39;t matter&quot;, he said, &quot;&#39;Cause it&#39;s all the same&quot;</div>
+<div class="lyric-line">Said, &quot;Can I take you home where we can be alone?&quot;</div>
+<div class="lyric-line">Next, we were movin&#39; on, he was with me, yeah, me</div>
+<div class="lyric-line">Next, we were movin&#39; on, he was with me, yeah, me, singin&#39;</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide0&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide2&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide2">
+  <div class="song-header">
+    <div class="song-badge">1</div>
+    <div class="song-info">
+      <div class="song-artist">Joan Jett</div>
+      <div class="song-title">I Love Rock &#39;N Roll</div>
+    </div>
+    <div class="slide-counter">3/4</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">I love rock &#39;n roll</div>
+<div class="lyric-line">So put another dime in the jukebox, baby</div>
+<div class="lyric-line">I love rock &#39;n roll</div>
+<div class="lyric-line">So come and take your time and dance with me</div>
+</div>
+<div class="block-gap"></div>
+<div class="block">
+<div class="lyric-line">Said, &quot;Can I take you home where we can be alone?&quot;</div>
+<div class="lyric-line">Next, we were movin&#39; on, he was with me, yeah, me</div>
+<div class="lyric-line">And we&#39;ll be movin&#39; on and singin&#39; that same old song</div>
+<div class="lyric-line">Yeah, with me, singin&#39;</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide1&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide3&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide3">
+  <div class="song-header">
+    <div class="song-badge">1</div>
+    <div class="song-info">
+      <div class="song-artist">Joan Jett</div>
+      <div class="song-title">I Love Rock &#39;N Roll</div>
+    </div>
+    <div class="slide-counter">4/4</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">I love rock &#39;n roll</div>
+<div class="lyric-line">So put another dime in the jukebox, baby</div>
+<div class="lyric-line">I love rock &#39;n roll</div>
+<div class="lyric-line">So come and take your time and dance with me</div>
+<div class="empty-line"></div>
+<div class="lyric-line">I love rock &#39;n roll</div>
+<div class="lyric-line">So put another dime in the jukebox, baby</div>
+<div class="lyric-line">I love rock &#39;n roll</div>
+<div class="lyric-line">So come and take your time and dance with me</div>
+<div class="empty-line"></div>
+<div class="lyric-line">I love rock &#39;n roll</div>
+<div class="lyric-line">So put another dime in the jukebox, baby</div>
+<div class="lyric-line">I love rock &#39;n roll</div>
+<div class="lyric-line">So come and take your time and dance with me</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide2&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide4&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide4">
+  <div class="song-header">
+    <div class="song-badge">2</div>
+    <div class="song-info">
+      <div class="song-artist">Damiano David</div>
+      <div class="song-title">The First Time</div>
+    </div>
+    <div class="slide-counter">1/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">I thought my heart had felt it all</div>
+<div class="lyric-line">I swam for miles across the ocean</div>
+<div class="lyric-line">Never met the shore</div>
+<div class="lyric-line">My eyes were closed, my highs were lows</div>
+<div class="lyric-line">Just gettin&#39; drunk on pills and potions</div>
+<div class="lyric-line">Cravin&#39; something more</div>
+<div class="lyric-line">Traveled the world but it got me nowhere</div>
+<div class="lyric-line">Nothing could ever compare</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide3&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide5&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide5">
+  <div class="song-header">
+    <div class="song-badge">2</div>
+    <div class="song-info">
+      <div class="song-artist">Damiano David</div>
+      <div class="song-title">The First Time</div>
+    </div>
+    <div class="slide-counter">2/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">A kiss, a touch, a song that made me cry</div>
+<div class="lyric-line">And all the drugs I&#39;ve done, they never got me higher</div>
+<div class="lyric-line">Than the first time we met</div>
+<div class="lyric-line">There&#39;s nothing like the first time we met</div>
+<div class="lyric-line">I crashed my car, oh, baby, I was flyin&#39;</div>
+<div class="lyric-line">And I talked to God, He couldn&#39;t get me higher</div>
+<div class="lyric-line">Than the first time we met</div>
+<div class="lyric-line">There&#39;s nothing like the first time, the first time we met</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide4&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide6&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide6">
+  <div class="song-header">
+    <div class="song-badge">2</div>
+    <div class="song-info">
+      <div class="song-artist">Damiano David</div>
+      <div class="song-title">The First Time</div>
+    </div>
+    <div class="slide-counter">3/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">That night, the stars aligned, Heaven dropped a line</div>
+<div class="lyric-line">Before you, I was just a flare in the sky</div>
+<div class="lyric-line">A kid too afraid to go to play in the light</div>
+<div class="lyric-line">A colorless painter, a man with no sight</div>
+<div class="lyric-line">Before you, I was nothin&#39;, was nothin&#39;</div>
+<div class="lyric-line">Had nothin&#39;, I only had</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide5&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide7&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide7">
+  <div class="song-header">
+    <div class="song-badge">2</div>
+    <div class="song-info">
+      <div class="song-artist">Damiano David</div>
+      <div class="song-title">The First Time</div>
+    </div>
+    <div class="slide-counter">4/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">A kiss, a touch, a song that made me cry</div>
+<div class="lyric-line">And all the drugs I&#39;ve done, they never got me higher</div>
+<div class="lyric-line">Than the first time we met</div>
+<div class="lyric-line">There&#39;s nothing like the first time we met</div>
+<div class="lyric-line">I crashed my car, oh, baby, I was flyin&#39;</div>
+<div class="lyric-line">And I talked to God, He couldn&#39;t get me higher</div>
+<div class="lyric-line">Than the first time we met</div>
+<div class="lyric-line">There&#39;s nothing like the first time, the first time we met</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide6&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide8&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide8">
+  <div class="song-header">
+    <div class="song-badge">2</div>
+    <div class="song-info">
+      <div class="song-artist">Damiano David</div>
+      <div class="song-title">The First Time</div>
+    </div>
+    <div class="slide-counter">5/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">You set the room on fire</div>
+<div class="lyric-line">You take the angels higher</div>
+<div class="lyric-line">I heard a thousand choirs</div>
+<div class="lyric-line">Oh, baby, you ain&#39;t seen nothing yet</div>
+<div class="lyric-line">Traveled the world, it got me nowhere</div>
+<div class="lyric-line">Nothing could ever compare</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide7&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide9&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide9">
+  <div class="song-header">
+    <div class="song-badge">2</div>
+    <div class="song-info">
+      <div class="song-artist">Damiano David</div>
+      <div class="song-title">The First Time</div>
+    </div>
+    <div class="slide-counter">6/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">A kiss, a touch, a song that made me cry</div>
+<div class="lyric-line">The drugs I&#39;ve done, they never got me higher</div>
+<div class="lyric-line">Than the first time we met</div>
+<div class="lyric-line">There&#39;s nothing like the first time we met</div>
+<div class="lyric-line">And when I crashed my car, oh, baby, I was flyin&#39;</div>
+<div class="lyric-line">And I talked to God, He couldn&#39;t get me higher</div>
+<div class="lyric-line">Than the first time we met</div>
+<div class="lyric-line">There&#39;s nothing like the first time, the first time we met</div>
+<div class="empty-line"></div>
+<div class="lyric-line">The first time we met</div>
+<div class="lyric-line">The first time we met</div>
+<div class="lyric-line">There&#39;s nothing like the first time, the first time we met</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide8&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide10&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide10">
+  <div class="song-header">
+    <div class="song-badge">3</div>
+    <div class="song-info">
+      <div class="song-artist">Vianney</div>
+      <div class="song-title">Je m&#39;en vais</div>
+    </div>
+    <div class="slide-counter">1/5</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">J&#39;ai troqué mes clic et mes clac</div>
+<div class="lyric-line">Contre des cloques et des flaques</div>
+<div class="lyric-line">Mon sac à dos pour oublier</div>
+<div class="lyric-line">Qu&#39;avant c&#39;est toi qui me pesais</div>
+<div class="lyric-line">Ce qui m&#39;emmène, ce qui m&#39;entraîne</div>
+<div class="lyric-line">C&#39;est ma peine, ma peine plus que la haine</div>
+<div class="lyric-line">Oh ma route, oh ma plaine</div>
+<div class="lyric-line">Dieu que je l&#39;aime</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide9&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide11&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide11">
+  <div class="song-header">
+    <div class="song-badge">3</div>
+    <div class="song-info">
+      <div class="song-artist">Vianney</div>
+      <div class="song-title">Je m&#39;en vais</div>
+    </div>
+    <div class="slide-counter">2/5</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Et tournent, et tournent dans ma tête</div>
+<div class="lyric-line">Les images du long métrage</div>
+<div class="lyric-line">Où tu es belle et moi la bête</div>
+<div class="lyric-line">Et la belle n&#39;est jamais sage</div>
+<div class="lyric-line">Quand tu diras que c&#39;est ma faute</div>
+<div class="lyric-line">Que je n&#39;ai jamais su t&#39;aimer</div>
+<div class="lyric-line">Au diable toi et tes apôtres</div>
+<div class="lyric-line">Je m&#39;en vais</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide10&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide12&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide12">
+  <div class="song-header">
+    <div class="song-badge">3</div>
+    <div class="song-info">
+      <div class="song-artist">Vianney</div>
+      <div class="song-title">Je m&#39;en vais</div>
+    </div>
+    <div class="slide-counter">3/5</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Et ce qui perle sur mon front</div>
+<div class="lyric-line">Gouttes de pluie, gouttes de froid</div>
+<div class="lyric-line">Donne des ailes, donne dont</div>
+<div class="lyric-line">L&#39;envie de m&#39;éloigner de toi</div>
+<div class="lyric-line">Et mes larmes, et mes armes</div>
+<div class="lyric-line">Sont ma peine, ma peine plus que la haine</div>
+<div class="lyric-line">Et mes larmes, mes larmes</div>
+<div class="lyric-line">Dieu que j&#39;ai mal</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide11&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide13&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide13">
+  <div class="song-header">
+    <div class="song-badge">3</div>
+    <div class="song-info">
+      <div class="song-artist">Vianney</div>
+      <div class="song-title">Je m&#39;en vais</div>
+    </div>
+    <div class="slide-counter">4/5</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Et tournent, et tournent dans ma tête</div>
+<div class="lyric-line">Les images du long métrage</div>
+<div class="lyric-line">Où tu es belle et moi la bête</div>
+<div class="lyric-line">Et la belle n&#39;est jamais sage</div>
+<div class="lyric-line">Quand tu diras que c&#39;est ma faute</div>
+<div class="lyric-line">Que je n&#39;ai jamais su t&#39;aimer</div>
+<div class="lyric-line">Au diable toi et tes apôtres</div>
+<div class="lyric-line">Je m&#39;en vais</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Je m&#39;en vais / Je m&#39;en vais</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide12&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide14&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide14">
+  <div class="song-header">
+    <div class="song-badge">3</div>
+    <div class="song-info">
+      <div class="song-artist">Vianney</div>
+      <div class="song-title">Je m&#39;en vais</div>
+    </div>
+    <div class="slide-counter">5/5</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Et tournent, et tournent dans ma tête</div>
+<div class="lyric-line">Les images du long métrage</div>
+<div class="lyric-line">Où tu es belle et moi la bête</div>
+<div class="lyric-line">Et la belle n&#39;est jamais sage</div>
+<div class="lyric-line">Quand tu diras que c&#39;est ma faute</div>
+<div class="lyric-line">Que je n&#39;ai jamais su t&#39;aimer</div>
+<div class="lyric-line">Au diable toi et tes apôtres</div>
+<div class="lyric-line">Oh je m&#39;en vais</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Je m&#39;en vais</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide13&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide15&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide15">
+  <div class="song-header">
+    <div class="song-badge">4</div>
+    <div class="song-info">
+      <div class="song-artist">Zaho de Sagazan</div>
+      <div class="song-title">La Symphonie des éclairs</div>
+    </div>
+    <div class="slide-counter">1/5</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Il fait toujours beau au-dessus des nuages</div>
+<div class="lyric-line">Mais moi, si j&#39;étais un oiseau, j&#39;irais danser sous l&#39;orage</div>
+<div class="lyric-line">Je traverserais les nuages comme le fait la lumière</div>
+<div class="lyric-line">J&#39;écouterais sous la pluie la symphonie des éclairs</div>
+</div>
+<div class="block-gap"></div>
+<div class="block">
+<div class="lyric-line">Dès sa plus tendre enfance</div>
+<div class="lyric-line">Elle ne savait pas parler autrement</div>
+<div class="lyric-line">Qu&#39;en criant tout bas, pas faute d&#39;essayer</div>
+<div class="lyric-line">De les retenir, ces cris et ces larmes</div>
+<div class="lyric-line">Qui les faisaient tant-</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide14&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide16&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide16">
+  <div class="song-header">
+    <div class="song-badge">4</div>
+    <div class="song-info">
+      <div class="song-artist">Zaho de Sagazan</div>
+      <div class="song-title">La Symphonie des éclairs</div>
+    </div>
+    <div class="slide-counter">2/5</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Il fait toujours beau au-dessus des nuages</div>
+<div class="lyric-line">Mais moi, si j&#39;étais un oiseau, j&#39;irais danser sous l&#39;orage</div>
+<div class="lyric-line">Je traverserais les nuages comme le fait la lumière</div>
+<div class="lyric-line">J&#39;écouterais sous la pluie la symphonie des éclairs</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide15&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide17&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide17">
+  <div class="song-header">
+    <div class="song-badge">4</div>
+    <div class="song-info">
+      <div class="song-artist">Zaho de Sagazan</div>
+      <div class="song-title">La Symphonie des éclairs</div>
+    </div>
+    <div class="slide-counter">3/5</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">En grandissant, rien ne s&#39;est calmé</div>
+<div class="lyric-line">Petite tempête s&#39;est trouvé</div>
+<div class="lyric-line">Des raisons de pleuvoir autant</div>
+<div class="lyric-line">Qui pourrait l&#39;aimer, franchement?</div>
+<div class="lyric-line">Personne n&#39;aimerait se retrouver</div>
+<div class="lyric-line">Au cœur d&#39;une tempête, avouez</div>
+<div class="lyric-line">Il y a des raisons de pleurer</div>
+<div class="lyric-line">Elle a ses raisons, mais</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide16&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide18&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide18">
+  <div class="song-header">
+    <div class="song-badge">4</div>
+    <div class="song-info">
+      <div class="song-artist">Zaho de Sagazan</div>
+      <div class="song-title">La Symphonie des éclairs</div>
+    </div>
+    <div class="slide-counter">4/5</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Il fait toujours beau au-dessus des nuages</div>
+<div class="lyric-line">Mais moi, si j&#39;étais un oiseau, j&#39;irais danser sous l&#39;orage</div>
+<div class="lyric-line">Je traverserais les nuages comme le fait la lumière</div>
+<div class="lyric-line">J&#39;écouterais sous la pluie la symphonie des éclairs, hmm</div>
+<div class="lyric-line">Quand la tempête a su</div>
+<div class="lyric-line">Que des mélodies pouvaient s&#39;échapper du vent</div>
+<div class="lyric-line">Et se retrouver dans le cœur des gens</div>
+<div class="lyric-line">Celle-ci s&#39;est dit &quot;Nulle raison d&#39;envier le soleil</div>
+<div class="lyric-line">Je ferai danser les gens au rythme de mes pleurs</div>
+<div class="lyric-line">La tourmente de mes chants viendra réchauffer les cœurs</div>
+<div class="lyric-line">Réchauffer mon cœur&quot;</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide17&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide19&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide19">
+  <div class="song-header">
+    <div class="song-badge">4</div>
+    <div class="song-info">
+      <div class="song-artist">Zaho de Sagazan</div>
+      <div class="song-title">La Symphonie des éclairs</div>
+    </div>
+    <div class="slide-counter">5/5</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Il fait toujours beau au-dessus des nuages</div>
+<div class="lyric-line">Mais moi, je suis de ces oiseaux qui nous font danser sous l&#39;orage</div>
+<div class="lyric-line">Je traverserais tous les nuages pour trouver la lumière</div>
+<div class="lyric-line">En chantant sous la pluie la symphonie des éclairs</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide18&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide20&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide20">
+  <div class="song-header">
+    <div class="song-badge">5</div>
+    <div class="song-info">
+      <div class="song-artist">Charlotte Cardin</div>
+      <div class="song-title">Feel Good</div>
+    </div>
+    <div class="slide-counter">1/4</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Il y a ma main dans la fenêtre — Titanic</div>
+<div class="lyric-line">Il y a des choses que je comprendrai jamais — Pyramides</div>
+<div class="lyric-line">Et j&#39;ai pensé tomber contre toi — Italique</div>
+<div class="lyric-line">J&#39;entends toujours le son de ta voix</div>
+<div class="lyric-line">Qui m&#39;invite, mon amour</div>
+<div class="empty-line"></div>
+<div class="lyric-line">I&#39;ve been away / And now I&#39;m back to you</div>
+<div class="lyric-line">C&#39;est animal</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide19&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide21&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide21">
+  <div class="song-header">
+    <div class="song-badge">5</div>
+    <div class="song-info">
+      <div class="song-artist">Charlotte Cardin</div>
+      <div class="song-title">Feel Good</div>
+    </div>
+    <div class="slide-counter">2/4</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">You make me feel good</div>
+<div class="lyric-line">Ta main sur ma taille</div>
+<div class="lyric-line">Ensemble dans le taxi</div>
+<div class="lyric-line">C&#39;est vraiment super sexy</div>
+<div class="lyric-line">You make me feel nice</div>
+<div class="lyric-line">Frissons everytime</div>
+<div class="lyric-line">J&#39;y ai pensé mille fois</div>
+<div class="lyric-line">If you want me, dis-le-moi</div>
+<div class="empty-line"></div>
+<div class="lyric-line">You make me feel good / You make me feel good, ah-ah-ah</div>
+<div class="lyric-line">You make me feel good / You make me feel good, ah-ah-ah</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide20&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide22&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide22">
+  <div class="song-header">
+    <div class="song-badge">5</div>
+    <div class="song-info">
+      <div class="song-artist">Charlotte Cardin</div>
+      <div class="song-title">Feel Good</div>
+    </div>
+    <div class="slide-counter">3/4</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">On arrive à la falaise — Iconique</div>
+<div class="lyric-line">Plus il y a de danger, plus je me sens à l&#39;aise — Ironique</div>
+<div class="lyric-line">Et j&#39;ai pensé mourir avec toi — Cyanide</div>
+<div class="lyric-line">J&#39;entends toujours le son de ta voix</div>
+<div class="lyric-line">Qui m&#39;invite, mon amour</div>
+<div class="empty-line"></div>
+<div class="lyric-line">I&#39;ve been away / And now I&#39;m back to you</div>
+<div class="lyric-line">C&#39;est animal</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide21&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide23&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide23">
+  <div class="song-header">
+    <div class="song-badge">5</div>
+    <div class="song-info">
+      <div class="song-artist">Charlotte Cardin</div>
+      <div class="song-title">Feel Good</div>
+    </div>
+    <div class="slide-counter">4/4</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">You make me feel good</div>
+<div class="lyric-line">Ta main sur ma taille</div>
+<div class="lyric-line">Ensemble dans le taxi</div>
+<div class="lyric-line">C&#39;est vraiment super sexy</div>
+<div class="lyric-line">You make me feel nice</div>
+<div class="lyric-line">Frissons every time</div>
+<div class="lyric-line">J&#39;y ai pensé mille fois</div>
+<div class="lyric-line">If you want me, dis-le-moi</div>
+<div class="empty-line"></div>
+<div class="lyric-line">You make me feel good / Ta main sur ma taille</div>
+<div class="lyric-line">Ensemble dans le taxi / C&#39;est vraiment super sexy</div>
+<div class="lyric-line">You make me feel nice / Frissons every time</div>
+<div class="lyric-line">J&#39;y ai pensé mille fois / If you want me, dis-le-moi</div>
+<div class="empty-line"></div>
+<div class="lyric-line">You make me feel good / You make me feel good, ah-ah-ah</div>
+<div class="lyric-line">You make me feel good / You make me feel good</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide22&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide24&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide24">
+  <div class="song-header">
+    <div class="song-badge">6</div>
+    <div class="song-info">
+      <div class="song-artist">Serj Tankian</div>
+      <div class="song-title">Sky Is Over</div>
+    </div>
+    <div class="slide-counter">1/5</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Everybody knows / Everybody knows</div>
+<div class="lyric-line">That you cradle the sun, sun</div>
+<div class="lyric-line">(Suffer life again)</div>
+<div class="lyric-line">Living in remorse / Sky is over</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide23&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide25&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide25">
+  <div class="song-header">
+    <div class="song-badge">6</div>
+    <div class="song-info">
+      <div class="song-artist">Serj Tankian</div>
+      <div class="song-title">Sky Is Over</div>
+    </div>
+    <div class="slide-counter">2/5</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Don&#39;t you want to hold me, baby?</div>
+<div class="lyric-line">Disappointed, going crazy</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Even though we can&#39;t afford — The sky is over</div>
+<div class="lyric-line">Even though we can&#39;t afford — The sky is over</div>
+<div class="lyric-line">I don&#39;t wanna see you go — The sky is over</div>
+<div class="lyric-line">Even though we can&#39;t afford — The sky is over</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide24&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide26&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide26">
+  <div class="song-header">
+    <div class="song-badge">6</div>
+    <div class="song-info">
+      <div class="song-artist">Serj Tankian</div>
+      <div class="song-title">Sky Is Over</div>
+    </div>
+    <div class="slide-counter">3/5</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Behind closed eyes lie</div>
+<div class="lyric-line">The mind&#39;s ready to awaken you</div>
+<div class="lyric-line">Are you at war with land</div>
+<div class="lyric-line">And all of its creatures?</div>
+<div class="empty-line"></div>
+<div class="lyric-line">You&#39;re not so gentle / Persuasion has been known</div>
+<div class="lyric-line">To wreck economies of countries, of empires</div>
+<div class="lyric-line">The sky is over</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide25&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide27&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide27">
+  <div class="song-header">
+    <div class="song-badge">6</div>
+    <div class="song-info">
+      <div class="song-artist">Serj Tankian</div>
+      <div class="song-title">Sky Is Over</div>
+    </div>
+    <div class="slide-counter">4/5</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Don&#39;t you want to hold me, baby?</div>
+<div class="lyric-line">Disappointed, going crazy</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Not even from the sun (x3)</div>
+<div class="lyric-line">Don&#39;t you want me to run?</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide26&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide28&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide28">
+  <div class="song-header">
+    <div class="song-badge">6</div>
+    <div class="song-info">
+      <div class="song-artist">Serj Tankian</div>
+      <div class="song-title">Sky Is Over</div>
+    </div>
+    <div class="slide-counter">5/5</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Even though you can&#39;t afford — The sky is over</div>
+<div class="lyric-line">Even though we can&#39;t afford — The sky is over</div>
+<div class="lyric-line">I don&#39;t wanna see you go — The sky is over</div>
+<div class="lyric-line">Even though we can&#39;t afford — The sky is over</div>
+<div class="empty-line"></div>
+<div class="lyric-line">I don&#39;t wanna see you go — The sky is over</div>
+<div class="lyric-line">Even though we can&#39;t afford — The sky is over</div>
+<div class="lyric-line">I don&#39;t wanna see you go — The sky is over</div>
+<div class="lyric-line">Even though we can&#39;t afford</div>
+<div class="empty-line"></div>
+<div class="lyric-line">The sky is over / Sky is over us</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide27&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide29&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide29">
+  <div class="song-header">
+    <div class="song-badge">7</div>
+    <div class="song-info">
+      <div class="song-artist">Coldplay</div>
+      <div class="song-title">Yellow</div>
+    </div>
+    <div class="slide-counter">1/4</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">One, two, three, four</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Look at the stars / Look how they shine for you</div>
+<div class="lyric-line">And everything you do / Yeah, they were all yellow</div>
+<div class="lyric-line">I came along / I wrote a song for you</div>
+<div class="lyric-line">And all the things you do / And it was called &quot;Yellow&quot;</div>
+<div class="lyric-line">So then I took my turn / Oh, what a thing to have done</div>
+<div class="lyric-line">And it was all yellow</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide28&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide30&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide30">
+  <div class="song-header">
+    <div class="song-badge">7</div>
+    <div class="song-info">
+      <div class="song-artist">Coldplay</div>
+      <div class="song-title">Yellow</div>
+    </div>
+    <div class="slide-counter">2/4</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Your skin, oh yeah, your skin and bones</div>
+<div class="lyric-line">Turn into something beautiful</div>
+<div class="lyric-line">And you know / You know I love you so</div>
+<div class="lyric-line">You know I love you so</div>
+</div>
+<div class="block-gap"></div>
+<div class="block">
+<div class="lyric-line">I swam across / I jumped across for you</div>
+<div class="lyric-line">Oh, what a thing to do / &#39;Cause you were all yellow</div>
+<div class="lyric-line">I drew a line / I drew a line for you</div>
+<div class="lyric-line">Oh, what a thing to do / And it was all yellow</div>
+<div class="lyric-line">Yeah, yeah, yeah</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide29&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide31&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide31">
+  <div class="song-header">
+    <div class="song-badge">7</div>
+    <div class="song-info">
+      <div class="song-artist">Coldplay</div>
+      <div class="song-title">Yellow</div>
+    </div>
+    <div class="slide-counter">3/4</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">And your skin, oh yeah, your skin and bones</div>
+<div class="lyric-line">Turn into something beautiful</div>
+<div class="lyric-line">And you know / For you, I&#39;d bleed myself dry</div>
+<div class="lyric-line">For you, I&#39;d bleed myself dry, dry</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide30&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide32&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide32">
+  <div class="song-header">
+    <div class="song-badge">7</div>
+    <div class="song-info">
+      <div class="song-artist">Coldplay</div>
+      <div class="song-title">Yellow</div>
+    </div>
+    <div class="slide-counter">4/4</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">It&#39;s true / Look how they shine for you</div>
+<div class="lyric-line">Look how they shine for you / Look how they shine for...</div>
+<div class="lyric-line">Look how they shine for you / Look how they shine for you</div>
+<div class="lyric-line">Look how they shine</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Look at the stars / Look how they shine for you</div>
+<div class="lyric-line">And everything you do</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide31&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide33&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide33">
+  <div class="song-header">
+    <div class="song-badge">8</div>
+    <div class="song-info">
+      <div class="song-artist">Ben E. King</div>
+      <div class="song-title">Stand by Me</div>
+    </div>
+    <div class="slide-counter">1/3</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">When the night has come / And the land is dark</div>
+<div class="lyric-line">And the moon is the only light we&#39;ll see</div>
+<div class="lyric-line">No, I won&#39;t be afraid / Oh, I won&#39;t be afraid</div>
+<div class="lyric-line">Just as long as you stand, stand by me</div>
+</div>
+<div class="block-gap"></div>
+<div class="block">
+<div class="lyric-line">So darlin&#39;, darlin&#39;, stand by me</div>
+<div class="lyric-line">Oh, stand by me / Oh, stand</div>
+<div class="lyric-line">Stand by me, stand by me</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide32&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide34&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide34">
+  <div class="song-header">
+    <div class="song-badge">8</div>
+    <div class="song-info">
+      <div class="song-artist">Ben E. King</div>
+      <div class="song-title">Stand by Me</div>
+    </div>
+    <div class="slide-counter">2/3</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">If the sky that we look upon / Should tumble and fall</div>
+<div class="lyric-line">Or the mountains should crumble to the sea</div>
+<div class="lyric-line">I won&#39;t cry, I won&#39;t cry / No, I won&#39;t shed a tear</div>
+<div class="lyric-line">Just as long as you stand, stand by me</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide33&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide35&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide35">
+  <div class="song-header">
+    <div class="song-badge">8</div>
+    <div class="song-info">
+      <div class="song-artist">Ben E. King</div>
+      <div class="song-title">Stand by Me</div>
+    </div>
+    <div class="slide-counter">3/3</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">And darlin&#39;, darlin&#39;, stand by me</div>
+<div class="lyric-line">Oh, stand by me / Whoa, stand now</div>
+<div class="lyric-line">Stand by me, stand by me</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Darlin&#39;, darlin&#39;, stand by me / Oh, stand by me</div>
+<div class="lyric-line">Oh, stand now / Stand by me, stand by me</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Whenever you&#39;re in trouble, won&#39;t you stand by me?</div>
+<div class="lyric-line">Oh, stand by me / Whoa, just stand now</div>
+<div class="lyric-line">Oh, stand, stand by me</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide34&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide36&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide36">
+  <div class="song-header">
+    <div class="song-badge">9</div>
+    <div class="song-info">
+      <div class="song-artist">I AM</div>
+      <div class="song-title">L&#39;Empire du côté obscur</div>
+    </div>
+    <div class="slide-counter">1/11</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Un escalier de fer / Un couloir étroit et obscur</div>
+<div class="lyric-line">Au fond de ce couloir, une porte entrouverte</div>
+<div class="lyric-line">D&#39;où nous parviennent les accords d&#39;une musique</div>
+<div class="lyric-line">Qui en ce lieu paraît irréelle</div>
+<div class="lyric-line">C&#39;est le côté obscur de la force (x3)</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide35&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide37&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide37">
+  <div class="song-header">
+    <div class="song-badge">9</div>
+    <div class="song-info">
+      <div class="song-artist">I AM</div>
+      <div class="song-title">L&#39;Empire du côté obscur</div>
+    </div>
+    <div class="slide-counter">2/11</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Le sombre monarque débarque et étale</div>
+<div class="lyric-line">Son pouvoir, la puissance de l&#39;ombre s&#39;installe</div>
+<div class="lyric-line">Non, ne résiste pas, ne lutte pas</div>
+<div class="lyric-line">Ne te détourne pas de la main tendue vers toi</div>
+<div class="lyric-line">Ou je vais explorer le royaume de tes peurs</div>
+<div class="lyric-line">En devenir le dictateur pour mieux te dominer</div>
+<div class="lyric-line">Là, tu deviens raisonnable, c&#39;est bien oui</div>
+<div class="lyric-line">Tombe sous le charme pour de meilleurs lendemains</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide36&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide38&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide38">
+  <div class="song-header">
+    <div class="song-badge">9</div>
+    <div class="song-info">
+      <div class="song-artist">I AM</div>
+      <div class="song-title">L&#39;Empire du côté obscur</div>
+    </div>
+    <div class="slide-counter">3/11</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Pour les rebelles la force est trop forte</div>
+<div class="lyric-line">Je balaie les petits Ewoks comme le vent balaie les feuilles mortes</div>
+<div class="lyric-line">Les indécis sont avertis, qu&#39;ils se méfient</div>
+<div class="lyric-line">De la seule étoile qui se fond dans la nuit</div>
+<div class="lyric-line">Le bastion des bas-fonds du pays en action</div>
+<div class="lyric-line">L&#39;énergie dégagée génère une telle attraction</div>
+<div class="lyric-line">Que vers lui se tournent enfin tous les regards</div>
+<div class="lyric-line">Pour s&#39;apercevoir que l&#39;espoir émerge du noir</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide37&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide39&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide39">
+  <div class="song-header">
+    <div class="song-badge">9</div>
+    <div class="song-info">
+      <div class="song-artist">I AM</div>
+      <div class="song-title">L&#39;Empire du côté obscur</div>
+    </div>
+    <div class="slide-counter">4/11</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Une partie de tout homme la force manipule</div>
+<div class="lyric-line">D&#39;un rien il suffit pour que l&#39;être bascule</div>
+<div class="lyric-line">Que les yeux de l&#39;aveugle s&#39;ouvrent, qu&#39;il contemple</div>
+<div class="lyric-line">Mars de l&#39;obscur côté, le temple</div>
+<div class="lyric-line">N&#39;aies pas peur, ouvre-moi ton cœur, viens vers l&#39;Empereur</div>
+<div class="lyric-line">Sentir la chaleur de l&#39;obscurité pour toi il est l&#39;heure</div>
+<div class="lyric-line">De rejoindre l&#39;armée des guerriers de l&#39;ombre</div>
+<div class="lyric-line">Ne vois-tu pas ton côté clair qui succombe</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide38&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide40&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide40">
+  <div class="song-header">
+    <div class="song-badge">9</div>
+    <div class="song-info">
+      <div class="song-artist">I AM</div>
+      <div class="song-title">L&#39;Empire du côté obscur</div>
+    </div>
+    <div class="slide-counter">5/11</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">C&#39;est ta destinée, pourquoi vouloir lui résister</div>
+<div class="lyric-line">Sans peine je ferais sauter les verrous de ta volonté</div>
+<div class="lyric-line">Sois l&#39;hôte dans la noirceur la plus pure de l&#39;Empereur</div>
+<div class="lyric-line">Et arbore les couleurs du côté obscur</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Obscure, la force est noire</div>
+<div class="lyric-line">Noire comme le château où flotte l&#39;étendard, notre drapeau</div>
+<div class="lyric-line">Sois sûr que sous les feux, la vérité est masquée</div>
+<div class="lyric-line">Viens, bascule de notre côté obscur</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide39&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide41&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide41">
+  <div class="song-header">
+    <div class="song-badge">9</div>
+    <div class="song-info">
+      <div class="song-artist">I AM</div>
+      <div class="song-title">L&#39;Empire du côté obscur</div>
+    </div>
+    <div class="slide-counter">6/11</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Nous devons tous deux unir nos efforts</div>
+<div class="lyric-line">Pour l&#39;attirer vers le côté obscur de la force</div>
+<div class="lyric-line">Tu n&#39;connais pas les pouvoirs de la force obscure</div>
+<div class="lyric-line">L&#39;empereur te révélera la vraie nature de la force</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide40&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide42&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide42">
+  <div class="song-header">
+    <div class="song-badge">9</div>
+    <div class="song-info">
+      <div class="song-artist">I AM</div>
+      <div class="song-title">L&#39;Empire du côté obscur</div>
+    </div>
+    <div class="slide-counter">7/11</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Je suis le fils de Jaffar, le sale rejeton de Dark Vador</div>
+<div class="lyric-line">Le grand Cador, du maniement du mic, j&#39;adore</div>
+<div class="lyric-line">Adapter ma technique à la manière du caméléon</div>
+<div class="lyric-line">Sans pitié pour matter la rebellion</div>
+<div class="lyric-line">Millénaire, salive empoisonnée, langue amère</div>
+<div class="lyric-line">Un Pilot V5 en tant que sabre laser</div>
+<div class="lyric-line">Quoi, ma conscience comme seule médaille</div>
+<div class="lyric-line">Je traque et j&#39;étripe sans remords tous les chevaliers Jedi</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide41&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide43&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide43">
+  <div class="song-header">
+    <div class="song-badge">9</div>
+    <div class="song-info">
+      <div class="song-artist">I AM</div>
+      <div class="song-title">L&#39;Empire du côté obscur</div>
+    </div>
+    <div class="slide-counter">8/11</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">La haine monte en toi, je le sais parfaitement</div>
+<div class="lyric-line">Je vois ta main droite gantée de noir</div>
+<div class="lyric-line">C&#39;est sans espoir, la mutation s&#39;amorce</div>
+<div class="lyric-line">Ta nature que tu obtures, le côté obscur de la force</div>
+<div class="lyric-line">Viens vers moi, passe le pont de part en part</div>
+<div class="lyric-line">Rejoindre ma demeure dans la lune noire</div>
+<div class="lyric-line">Mars est l&#39;empire, je lance mes troupes à terre</div>
+<div class="lyric-line">Pour éradiquer ce niais de Jean-Claude Gaudin Skywalker</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide42&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide44&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide44">
+  <div class="song-header">
+    <div class="song-badge">9</div>
+    <div class="song-info">
+      <div class="song-artist">I AM</div>
+      <div class="song-title">L&#39;Empire du côté obscur</div>
+    </div>
+    <div class="slide-counter">9/11</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Petit présomptueux ne vois tu pas le nombre déployé?</div>
+<div class="lyric-line">L&#39;armée des ombres, tu seras éliminé</div>
+<div class="lyric-line">Au nom des forces mythiques qui habitent là</div>
+<div class="lyric-line">Dans mon cerveau, je ne donne pas chère de ta peau</div>
+<div class="lyric-line">Le souffle de la force est en moi</div>
+<div class="lyric-line">Le microphone crépite, crache des tas de flammes sur les &quot;en bois&quot;</div>
+<div class="lyric-line">Le fils de Dieu tremble</div>
+<div class="lyric-line">Mais lutte avec ses armes, renverse les crédos qui lui semblent</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide43&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide45&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide45">
+  <div class="song-header">
+    <div class="song-badge">9</div>
+    <div class="song-info">
+      <div class="song-artist">I AM</div>
+      <div class="song-title">L&#39;Empire du côté obscur</div>
+    </div>
+    <div class="slide-counter">10/11</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Erronés, brisent les traîtres de la tête au péroné</div>
+<div class="lyric-line">Par la peur l&#39;ennemi reste sclérosé</div>
+<div class="lyric-line">Longue vie au règne de la nuit</div>
+<div class="lyric-line">D&#39;une théorie qui renverse les croyances établies</div>
+<div class="lyric-line">&quot;Luke, aide-moi&quot;, idiote il est trop tard</div>
+<div class="lyric-line">Tu appartiens au sinistre sombre seigneur vêtu de noir</div>
+<div class="lyric-line">Casque, souffle rauque sous une armure</div>
+<div class="lyric-line">Du soldat le plus dur de l&#39;empire du côté obscur</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide44&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide46&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide46">
+  <div class="song-header">
+    <div class="song-badge">9</div>
+    <div class="song-info">
+      <div class="song-artist">I AM</div>
+      <div class="song-title">L&#39;Empire du côté obscur</div>
+    </div>
+    <div class="slide-counter">11/11</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Obscure, la force est noire</div>
+<div class="lyric-line">Noire comme le château où flotte l&#39;étendard, notre drapeau</div>
+<div class="lyric-line">Sois sûr que sous les feux, la vérité est masquée</div>
+<div class="lyric-line">Viens, bascule de notre côté</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Obscure, la force est noire</div>
+<div class="lyric-line">Noire comme le château où flotte l&#39;étendard, notre drapeau</div>
+<div class="lyric-line">Sois sûr que sous les feux, la vérité est masquée</div>
+<div class="lyric-line">Viens, bascule de notre côté obscur</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Fais ce dernier pas en direction de la force obscure</div>
+<div class="lyric-line">L&#39;empereur te révélera la vraie nature de la force</div>
+<div class="lyric-line">Comprends-tu maintenant ce qu&#39;est la force obscure?</div>
+<div class="lyric-line">La force, oui, la force</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide45&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide47&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide47">
+  <div class="song-header">
+    <div class="song-badge">10</div>
+    <div class="song-info">
+      <div class="song-artist">Alicia Keys</div>
+      <div class="song-title">Fallin&#39;</div>
+    </div>
+    <div class="slide-counter">1/4</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">I keep on fallin&#39; in / And out of love with you</div>
+<div class="lyric-line">Sometimes I love you / Sometimes you make me blue</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Sometimes I feel good / At times I feel used</div>
+<div class="lyric-line">Lovin&#39; you darlin&#39; / Makes me so confused</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide46&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide48&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide48">
+  <div class="song-header">
+    <div class="song-badge">10</div>
+    <div class="song-info">
+      <div class="song-artist">Alicia Keys</div>
+      <div class="song-title">Fallin&#39;</div>
+    </div>
+    <div class="slide-counter">2/4</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">I keep on fallin&#39; in and out of love with you</div>
+<div class="lyric-line">I never loved someone the way that I love you</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Oh, oh, I — Never felt this way</div>
+<div class="lyric-line">How do you give me so much pleasure</div>
+<div class="lyric-line">And cause me so much pain?</div>
+<div class="lyric-line">Just when I think I&#39;ve taken more than would a fool</div>
+<div class="lyric-line">I start fallin&#39; back in love with you</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide47&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide49&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide49">
+  <div class="song-header">
+    <div class="song-badge">10</div>
+    <div class="song-info">
+      <div class="song-artist">Alicia Keys</div>
+      <div class="song-title">Fallin&#39;</div>
+    </div>
+    <div class="slide-counter">3/4</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">I keep on fallin&#39; in and out of love with you</div>
+<div class="lyric-line">I never loved someone the way that I love you</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Oh, baby I, I, I, I&#39;m fallin&#39;</div>
+<div class="lyric-line">I, I, I, I&#39;m fallin&#39;</div>
+<div class="lyric-line">Fall, fall, fall / Fall</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide48&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide50&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide50">
+  <div class="song-header">
+    <div class="song-badge">10</div>
+    <div class="song-info">
+      <div class="song-artist">Alicia Keys</div>
+      <div class="song-title">Fallin&#39;</div>
+    </div>
+    <div class="slide-counter">4/4</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">I keep on fallin&#39; in and out of love with you</div>
+<div class="lyric-line">I never loved someone the way that I love you</div>
+<div class="empty-line"></div>
+<div class="lyric-line">I&#39;m fallin&#39; in and out of love with you</div>
+<div class="lyric-line">I never loved someone the way that I love you</div>
+<div class="empty-line"></div>
+<div class="lyric-line">I&#39;m fallin&#39; in and out of love with you</div>
+<div class="lyric-line">I never loved someone the way that I love you</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide49&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide51&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide51">
+  <div class="song-header">
+    <div class="song-badge">11</div>
+    <div class="song-info">
+      <div class="song-artist">Muse</div>
+      <div class="song-title">Panic Station</div>
+    </div>
+    <div class="slide-counter">1/3</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">You won&#39;t get much closer &#39;til you sacrifice it all</div>
+<div class="lyric-line">You won&#39;t get to taste it with your face against the wall</div>
+<div class="lyric-line">Get up and commit / Show the power trapped within</div>
+<div class="lyric-line">Do just what you want to / And now stand up and begin, uh</div>
+</div>
+<div class="block-gap"></div>
+<div class="block">
+<div class="lyric-line">Ooh, one, two, three, four, fire&#39;s in your eyes</div>
+<div class="lyric-line">And this chaos, it defies imagination</div>
+<div class="lyric-line">Ooh, five, six, seven, eight, minus nine lives</div>
+<div class="lyric-line">You&#39;ve arrived at Panic Station</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide50&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide52&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide52">
+  <div class="song-header">
+    <div class="song-badge">11</div>
+    <div class="song-info">
+      <div class="song-artist">Muse</div>
+      <div class="song-title">Panic Station</div>
+    </div>
+    <div class="slide-counter">2/3</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Doubts will try to break you / Unleash your heart and soul</div>
+<div class="lyric-line">Trouble will surround you / Start taking some control</div>
+<div class="lyric-line">Stand up and deliver / Your wildest fantasy</div>
+<div class="lyric-line">Do what the fuck you want to / There&#39;s no one to appease</div>
+</div>
+<div class="block-gap"></div>
+<div class="block">
+<div class="lyric-line">Ooh, one, two, three, four, fire&#39;s in your eyes</div>
+<div class="lyric-line">And this chaos, it defies imagination</div>
+<div class="lyric-line">Ooh, five, six, seven, eight, minus nine lives</div>
+<div class="lyric-line">You&#39;ve arrived at Panic Station, whoa!</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Ay  Ooh  Hmm</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide51&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide53&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide53">
+  <div class="song-header">
+    <div class="song-badge">11</div>
+    <div class="song-info">
+      <div class="song-artist">Muse</div>
+      <div class="song-title">Panic Station</div>
+    </div>
+    <div class="slide-counter">3/3</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Ooh, one, two, three, four, fire&#39;s in your eyes</div>
+<div class="lyric-line">And this chaos, it defies imagination</div>
+<div class="lyric-line">Ooh, five, six, seven, eight, minus nine lives</div>
+<div class="lyric-line">And I know that you will fight for the duration</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Ooh, one, two, three, four, fire&#39;s in your eyes</div>
+<div class="lyric-line">And I know I&#39;m not resisting the temptations</div>
+<div class="lyric-line">Ooh, five, six, seven, eight, minus nine lives</div>
+<div class="lyric-line">You&#39;ve arrived at Panic Station, whoa! Whoo!</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide52&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide54&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide54">
+  <div class="song-header">
+    <div class="song-badge">12</div>
+    <div class="song-info">
+      <div class="song-artist">The Offspring</div>
+      <div class="song-title">Pretty Fly</div>
+    </div>
+    <div class="slide-counter">1/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Give it to me baby, uh huh, uh huh (x3)</div>
+<div class="lyric-line">And all the girlies say I&#39;m pretty fly for a white guy</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Uno dos tres cuatro cinco cinco seis</div>
+<div class="lyric-line">You know its kinda hard just to get along today</div>
+<div class="lyric-line">Our subject isn&#39;t cool, but he thinks it anyway</div>
+<div class="lyric-line">He may not have a clue, and he may not have style</div>
+<div class="lyric-line">But everything he lacks, well he makes up in denial</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide53&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide55&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide55">
+  <div class="song-header">
+    <div class="song-badge">12</div>
+    <div class="song-info">
+      <div class="song-artist">The Offspring</div>
+      <div class="song-title">Pretty Fly</div>
+    </div>
+    <div class="slide-counter">2/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">So don&#39;t deflate, play it straight</div>
+<div class="lyric-line">You know he really doesn&#39;t get it anyway</div>
+<div class="lyric-line">Gonna play the field, keep it real</div>
+<div class="lyric-line">For you know a way, for you know a way</div>
+<div class="lyric-line">So if you don&#39;t break, just over compensate</div>
+<div class="lyric-line">At least you know you can always go on Ricki Lake</div>
+<div class="lyric-line">The world needs wannabees</div>
+<div class="lyric-line">Hey, hey, do the brand new thing!</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide54&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide56&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide56">
+  <div class="song-header">
+    <div class="song-badge">12</div>
+    <div class="song-info">
+      <div class="song-artist">The Offspring</div>
+      <div class="song-title">Pretty Fly</div>
+    </div>
+    <div class="slide-counter">3/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">He needs some cool tunes, not just any will suffice</div>
+<div class="lyric-line">But they didn&#39;t have Ice Cube so he bought Vanilla Ice</div>
+<div class="lyric-line">Now cruising in his Pinto, he sees homies as he pass</div>
+<div class="lyric-line">But if he looks twice, they&#39;re gonna kick his lilly ass!</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide55&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide57&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide57">
+  <div class="song-header">
+    <div class="song-badge">12</div>
+    <div class="song-info">
+      <div class="song-artist">The Offspring</div>
+      <div class="song-title">Pretty Fly</div>
+    </div>
+    <div class="slide-counter">4/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">So don&#39;t deflate, play it straight</div>
+<div class="lyric-line">You know he really doesn&#39;t get it anyway</div>
+<div class="lyric-line">Gonna play the field, keep it real</div>
+<div class="lyric-line">So if you don&#39;t break, just over compensate</div>
+<div class="lyric-line">At least you know you can always go on Ricky Lake</div>
+<div class="lyric-line">The world loves wannabes / Hey, hey, do the trendy thing!</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide56&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide58&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide58">
+  <div class="song-header">
+    <div class="song-badge">12</div>
+    <div class="song-info">
+      <div class="song-artist">The Offspring</div>
+      <div class="song-title">Pretty Fly</div>
+    </div>
+    <div class="slide-counter">5/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Now he&#39;s getting a tattoo yeah, he&#39;s getting ink done</div>
+<div class="lyric-line">He asks for a 13, but they drew a 31</div>
+<div class="lyric-line">Friends say he&#39;s trying too hard and he&#39;s not quite hip</div>
+<div class="lyric-line">But in his own mind he&#39;s the dopest trick</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Give it to me baby, uh huh, uh huh (x3)</div>
+<div class="lyric-line">And all the girlies say I&#39;m pretty fly for a white guy</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide57&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide59&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide59">
+  <div class="song-header">
+    <div class="song-badge">12</div>
+    <div class="song-info">
+      <div class="song-artist">The Offspring</div>
+      <div class="song-title">Pretty Fly</div>
+    </div>
+    <div class="slide-counter">6/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Uno dos tres cuatro cinco cinco seis</div>
+<div class="lyric-line">So don&#39;t deflate, play it straight</div>
+<div class="lyric-line">You know he really doesn&#39;t get it anyway</div>
+<div class="lyric-line">So if you don&#39;t break, just over compensate</div>
+<div class="lyric-line">The world needs wannabes / The world loves Wannabes</div>
+<div class="lyric-line">Let&#39;s get some more wannabes</div>
+<div class="lyric-line">Hey, hey, do the brand new thing!</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide58&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide60&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide60">
+  <div class="song-header">
+    <div class="song-badge">13</div>
+    <div class="song-info">
+      <div class="song-artist">The Verve</div>
+      <div class="song-title">Lucky Man</div>
+    </div>
+    <div class="slide-counter">1/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Happiness / More or less</div>
+<div class="lyric-line">It&#39;s just a change in me / Something in my liberty</div>
+<div class="lyric-line">Oh, my, my</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Happiness / Coming and going</div>
+<div class="lyric-line">I watch you look at me / Watch my fever growing</div>
+<div class="lyric-line">I know just where I am</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide59&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide61&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide61">
+  <div class="song-header">
+    <div class="song-badge">13</div>
+    <div class="song-info">
+      <div class="song-artist">The Verve</div>
+      <div class="song-title">Lucky Man</div>
+    </div>
+    <div class="slide-counter">2/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">But how many corners do I have to turn?</div>
+<div class="lyric-line">How many times do I have to learn</div>
+<div class="lyric-line">All the love I have is in my mind?</div>
+<div class="lyric-line">But I&#39;m a lucky man / With fire in my hands</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide60&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide62&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide62">
+  <div class="song-header">
+    <div class="song-badge">13</div>
+    <div class="song-info">
+      <div class="song-artist">The Verve</div>
+      <div class="song-title">Lucky Man</div>
+    </div>
+    <div class="slide-counter">3/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Happiness / Something in my own place</div>
+<div class="lyric-line">I&#39;m stood here naked</div>
+<div class="lyric-line">Smile and I feel no disgrace / With who I am</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Happiness / Coming and going</div>
+<div class="lyric-line">I watch you look at me / Watch my fever growing</div>
+<div class="lyric-line">I know just who I am</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide61&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide63&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide63">
+  <div class="song-header">
+    <div class="song-badge">13</div>
+    <div class="song-info">
+      <div class="song-artist">The Verve</div>
+      <div class="song-title">Lucky Man</div>
+    </div>
+    <div class="slide-counter">4/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">And how many corners do I have to turn?</div>
+<div class="lyric-line">How many times do I have to learn</div>
+<div class="lyric-line">All the love I have is in my mind?</div>
+<div class="lyric-line">I hope you understand / I hope you understand</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Oh yeah, You know (x4)</div>
+<div class="lyric-line">Got a love that&#39;ll never die, no no</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide62&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide64&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide64">
+  <div class="song-header">
+    <div class="song-badge">13</div>
+    <div class="song-info">
+      <div class="song-artist">The Verve</div>
+      <div class="song-title">Lucky Man</div>
+    </div>
+    <div class="slide-counter">5/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Happiness / More or less / It&#39;s just a change in me</div>
+<div class="lyric-line">Something in my liberty / Happiness / Coming and going</div>
+<div class="lyric-line">I watch you look at me / Watch my fever growing</div>
+<div class="lyric-line">And I know / Oh, my, my (x4)</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide63&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide65&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide65">
+  <div class="song-header">
+    <div class="song-badge">13</div>
+    <div class="song-info">
+      <div class="song-artist">The Verve</div>
+      <div class="song-title">Lucky Man</div>
+    </div>
+    <div class="slide-counter">6/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">I got a love that never dies</div>
+<div class="lyric-line">I got a love that&#39;ll never die / No, no</div>
+<div class="lyric-line">Oh, oh, oh, oh, I&#39;m a lucky man</div>
+<div class="empty-line"></div>
+<div class="lyric-line">It&#39;s just a change in me / Something in my liberty (x3)</div>
+<div class="lyric-line">Oh, my, my (x2)</div>
+<div class="lyric-line">It&#39;s just a change in me / Something in my liberty</div>
+<div class="lyric-line">Oh, my, my, my, my, my, my</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide64&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide66&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide66">
+  <div class="song-header">
+    <div class="song-badge">14</div>
+    <div class="song-info">
+      <div class="song-artist">Bob Dylan</div>
+      <div class="song-title">Knockin&#39; on Heaven&#39;s Door</div>
+    </div>
+    <div class="slide-counter">1/2</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Ooh-ooh-ooh (x3)</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Mama take this badge off of me</div>
+<div class="lyric-line">I can&#39;t use it anymore</div>
+<div class="lyric-line">It&#39;s getting dark, too dark to see</div>
+<div class="lyric-line">I feel I&#39;m knockin&#39; on heaven&#39;s door</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide65&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide67&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide67">
+  <div class="song-header">
+    <div class="song-badge">14</div>
+    <div class="song-info">
+      <div class="song-artist">Bob Dylan</div>
+      <div class="song-title">Knockin&#39; on Heaven&#39;s Door</div>
+    </div>
+    <div class="slide-counter">2/2</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Knock-knock-knockin&#39; on heaven&#39;s door (x4)</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Mama put my guns in the ground</div>
+<div class="lyric-line">I can&#39;t shoot them anymore</div>
+<div class="lyric-line">That long black cloud is comin&#39; down</div>
+<div class="lyric-line">I feel I&#39;m knockin&#39; on heaven&#39;s door</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Knock-knock-knockin&#39; on heaven&#39;s door (x4)</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Ooh-ooh-ooh</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide66&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide68&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide68">
+  <div class="song-header">
+    <div class="song-badge">15</div>
+    <div class="song-info">
+      <div class="song-artist">Rolling Stones</div>
+      <div class="song-title">Angie</div>
+    </div>
+    <div class="slide-counter">1/4</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Angie, Angie / When will those clouds all disappear?</div>
+<div class="lyric-line">Angie, Angie / Where will it lead us from here?</div>
+<div class="empty-line"></div>
+<div class="lyric-line">With no lovin&#39; in our souls / And no money in our coats</div>
+<div class="lyric-line">You can&#39;t say we&#39;re satisfied</div>
+<div class="lyric-line">But Angie, Angie / You can&#39;t say we never tried</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide67&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide69&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide69">
+  <div class="song-header">
+    <div class="song-badge">15</div>
+    <div class="song-info">
+      <div class="song-artist">Rolling Stones</div>
+      <div class="song-title">Angie</div>
+    </div>
+    <div class="slide-counter">2/4</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Angie, you&#39;re beautiful, yeah</div>
+<div class="lyric-line">But ain&#39;t it time we said goodbye?</div>
+<div class="lyric-line">Angie, I still love ya</div>
+<div class="lyric-line">Remember all those nights we cried?</div>
+<div class="empty-line"></div>
+<div class="lyric-line">All the dreams we held so close</div>
+<div class="lyric-line">Seemed to all go up in smoke</div>
+<div class="lyric-line">Let me whisper in your ear</div>
+<div class="lyric-line">Angie, Angie / Where will it lead us from here?</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide68&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide70&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide70">
+  <div class="song-header">
+    <div class="song-badge">15</div>
+    <div class="song-info">
+      <div class="song-artist">Rolling Stones</div>
+      <div class="song-title">Angie</div>
+    </div>
+    <div class="slide-counter">3/4</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Oh, Angie, don&#39;t you weep</div>
+<div class="lyric-line">All your kisses still taste sweet</div>
+<div class="lyric-line">I hate that sadness in your eyes</div>
+<div class="lyric-line">But Angie, Angie / Ain&#39;t it time we said goodbye? Yeah</div>
+<div class="empty-line"></div>
+<div class="lyric-line">With no lovin&#39; in our souls / And no money in our coats</div>
+<div class="lyric-line">You can&#39;t say we&#39;re satisfied</div>
+<div class="lyric-line">But Angie, I still love you, baby</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide69&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide71&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide71">
+  <div class="song-header">
+    <div class="song-badge">15</div>
+    <div class="song-info">
+      <div class="song-artist">Rolling Stones</div>
+      <div class="song-title">Angie</div>
+    </div>
+    <div class="slide-counter">4/4</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Everywhere I look, I see your eyes</div>
+<div class="lyric-line">There ain&#39;t a woman that comes close to you</div>
+<div class="lyric-line">Come on, baby, dry your eyes</div>
+<div class="lyric-line">But Angie, Angie / Ain&#39;t it good to be alive?</div>
+<div class="lyric-line">Angie, Angie / They can&#39;t say we never tried</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide70&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide72&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide72">
+  <div class="song-header">
+    <div class="song-badge">16</div>
+    <div class="song-info">
+      <div class="song-artist">Alain Souchon</div>
+      <div class="song-title">Foule Sentimentale</div>
+    </div>
+    <div class="slide-counter">1/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">On l&#39;a là la vie en rose</div>
+<div class="lyric-line">Le rose qu&#39;on nous propose</div>
+<div class="lyric-line">D&#39;avoir les quantités de choses</div>
+<div class="lyric-line">Qui donnent envie d&#39;autre chose</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Ah et, on nous fait croire</div>
+<div class="lyric-line">Que le bonheur c&#39;est d&#39;avoir</div>
+<div class="lyric-line">De l&#39;avoir plein nos armoires</div>
+<div class="lyric-line">Dérision de nous, dérisoires</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide71&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide73&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide73">
+  <div class="song-header">
+    <div class="song-badge">16</div>
+    <div class="song-info">
+      <div class="song-artist">Alain Souchon</div>
+      <div class="song-title">Foule Sentimentale</div>
+    </div>
+    <div class="slide-counter">2/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Car, foule sentimentale / On a soif d&#39;idéal</div>
+<div class="lyric-line">Attirée par les étoiles, les voiles</div>
+<div class="lyric-line">Que des choses pas commerciales</div>
+<div class="lyric-line">Foule sentimentale</div>
+<div class="lyric-line">Il faut voir comme on nous parle / Comme on nous parle</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide72&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide74&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide74">
+  <div class="song-header">
+    <div class="song-badge">16</div>
+    <div class="song-info">
+      <div class="song-artist">Alain Souchon</div>
+      <div class="song-title">Foule Sentimentale</div>
+    </div>
+    <div class="slide-counter">3/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Il se dégage / De ces cartons d&#39;emballage</div>
+<div class="lyric-line">Des gens lavés, hors d&#39;usage</div>
+<div class="lyric-line">Et tristes et sans aucun avantage</div>
+<div class="empty-line"></div>
+<div class="lyric-line">On nous inflige / Des désirs qui nous affligent</div>
+<div class="lyric-line">On nous prend, faut pas déconner, dès qu&#39;on est né</div>
+<div class="lyric-line">Pour des cons alors qu&#39;on est</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide73&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide75&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide75">
+  <div class="song-header">
+    <div class="song-badge">16</div>
+    <div class="song-info">
+      <div class="song-artist">Alain Souchon</div>
+      <div class="song-title">Foule Sentimentale</div>
+    </div>
+    <div class="slide-counter">4/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Une foule sentimentale / Avec soif d&#39;idéal</div>
+<div class="lyric-line">Attirée par les étoiles, les voiles</div>
+<div class="lyric-line">Que des choses pas commerciales</div>
+<div class="lyric-line">Foule sentimentale</div>
+<div class="lyric-line">Il faut voir comme on nous parle / Comme on nous parle</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide74&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide76&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide76">
+  <div class="song-header">
+    <div class="song-badge">16</div>
+    <div class="song-info">
+      <div class="song-artist">Alain Souchon</div>
+      <div class="song-title">Foule Sentimentale</div>
+    </div>
+    <div class="slide-counter">5/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">On nous Claudia Schiffer / On nous Paul-Loup Sulitzer</div>
+<div class="lyric-line">Ah le mal qu&#39;on peut nous faire</div>
+<div class="lyric-line">Et qui ravagea la moukère</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Du ciel dévale / Un désir qui nous emballe</div>
+<div class="lyric-line">Pour demain nos enfants pâles</div>
+<div class="lyric-line">Un mieux, un rêve, un cheval</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide75&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide77&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide77">
+  <div class="song-header">
+    <div class="song-badge">16</div>
+    <div class="song-info">
+      <div class="song-artist">Alain Souchon</div>
+      <div class="song-title">Foule Sentimentale</div>
+    </div>
+    <div class="slide-counter">6/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Foule sentimentale / On a soif d&#39;idéal</div>
+<div class="lyric-line">Attirée par les étoiles, les voiles</div>
+<div class="lyric-line">Que des choses pas commerciales</div>
+<div class="lyric-line">Foule sentimentale</div>
+<div class="lyric-line">Il faut voir comme on nous parle / Comme on nous parle</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Foule sentimentale / On a soif d&#39;idéal</div>
+<div class="lyric-line">Attirée par les étoiles, les voiles</div>
+<div class="lyric-line">Que des choses pas commerciales</div>
+<div class="lyric-line">Foule sentimentale</div>
+<div class="lyric-line">Il faut voir comme on nous parle / Comme on nous parle</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide76&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide78&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide78">
+  <div class="song-header">
+    <div class="song-badge">17</div>
+    <div class="song-info">
+      <div class="song-artist">No Doubt</div>
+      <div class="song-title">Don&#39;t Speak</div>
+    </div>
+    <div class="slide-counter">1/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">You and me / We used to be together</div>
+<div class="lyric-line">Every day together, always</div>
+<div class="lyric-line">I really feel / That I&#39;m losing my best friend</div>
+<div class="lyric-line">I can&#39;t believe this could be the end</div>
+<div class="empty-line"></div>
+<div class="lyric-line">It looks as though you&#39;re letting go</div>
+<div class="lyric-line">And if it&#39;s real / Well, I don&#39;t want to know</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide77&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide79&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide79">
+  <div class="song-header">
+    <div class="song-badge">17</div>
+    <div class="song-info">
+      <div class="song-artist">No Doubt</div>
+      <div class="song-title">Don&#39;t Speak</div>
+    </div>
+    <div class="slide-counter">2/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Don&#39;t speak / I know just what you&#39;re sayin&#39;</div>
+<div class="lyric-line">So please stop explainin&#39;</div>
+<div class="lyric-line">Don&#39;t tell me &#39;cause it hurts</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Don&#39;t speak / I know what you&#39;re thinkin&#39;</div>
+<div class="lyric-line">I don&#39;t need your reasons</div>
+<div class="lyric-line">Don&#39;t tell me &#39;cause it hurts</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide78&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide80&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide80">
+  <div class="song-header">
+    <div class="song-badge">17</div>
+    <div class="song-info">
+      <div class="song-artist">No Doubt</div>
+      <div class="song-title">Don&#39;t Speak</div>
+    </div>
+    <div class="slide-counter">3/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Our memories / They can be inviting</div>
+<div class="lyric-line">But some are altogether mighty frightening</div>
+<div class="empty-line"></div>
+<div class="lyric-line">As we die, both you and I</div>
+<div class="lyric-line">With my head in my hands / I sit and cry</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide79&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide81&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide81">
+  <div class="song-header">
+    <div class="song-badge">17</div>
+    <div class="song-info">
+      <div class="song-artist">No Doubt</div>
+      <div class="song-title">Don&#39;t Speak</div>
+    </div>
+    <div class="slide-counter">4/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Don&#39;t speak / I know just what you&#39;re sayin&#39;</div>
+<div class="lyric-line">So please stop explainin&#39;</div>
+<div class="lyric-line">Don&#39;t tell me &#39;cause it hurts</div>
+<div class="empty-line"></div>
+<div class="lyric-line">No, no, no, don&#39;t speak / I know what you&#39;re thinkin&#39;</div>
+<div class="lyric-line">And I don&#39;t need your reasons</div>
+<div class="lyric-line">Don&#39;t tell me &#39;cause it hurts</div>
+<div class="empty-line"></div>
+<div class="lyric-line">It&#39;s all ending / We gotta stop pretending who we are</div>
+<div class="empty-line"></div>
+<div class="lyric-line">You and me / I can see us dyin&#39; / Are we?</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide80&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide82&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide82">
+  <div class="song-header">
+    <div class="song-badge">17</div>
+    <div class="song-info">
+      <div class="song-artist">No Doubt</div>
+      <div class="song-title">Don&#39;t Speak</div>
+    </div>
+    <div class="slide-counter">5/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Don&#39;t speak / I know just what you&#39;re sayin&#39;</div>
+<div class="lyric-line">So please stop explainin&#39; / Don&#39;t tell me &#39;cause it hurts</div>
+<div class="empty-line"></div>
+<div class="lyric-line">No, no, don&#39;t speak / I know what you&#39;re thinkin&#39;</div>
+<div class="lyric-line">And I don&#39;t need your reasons / Don&#39;t tell me &#39;cause it hurts</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Don&#39;t tell me &#39;cause it hurts</div>
+<div class="lyric-line">I know what you&#39;re sayin&#39;</div>
+<div class="lyric-line">So please stop explainin&#39;</div>
+<div class="lyric-line">Don&#39;t speak / Don&#39;t speak</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide81&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide83&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide83">
+  <div class="song-header">
+    <div class="song-badge">17</div>
+    <div class="song-info">
+      <div class="song-artist">No Doubt</div>
+      <div class="song-title">Don&#39;t Speak</div>
+    </div>
+    <div class="slide-counter">6/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Don&#39;t speak, no / I know what you&#39;re thinkin&#39;</div>
+<div class="lyric-line">And I don&#39;t need your reasons</div>
+<div class="lyric-line">I know you&#39;re good / I know you&#39;re real good, oh</div>
+<div class="empty-line"></div>
+<div class="lyric-line">La, la, la, la (x2) / Don&#39;t, don&#39;t, oh, oh</div>
+<div class="lyric-line">Hush, hush, darling (x2) / Hush, hush</div>
+<div class="lyric-line">Don&#39;t tell &#39;cause hurts</div>
+<div class="lyric-line">Hush, hush, darling (x2) / Hush, hush</div>
+<div class="lyric-line">Don&#39;t tell &#39;cause hurts</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide82&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide84&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide84">
+  <div class="song-header">
+    <div class="song-badge">18</div>
+    <div class="song-info">
+      <div class="song-artist">Skunk Anansie</div>
+      <div class="song-title">Twisted</div>
+    </div>
+    <div class="slide-counter">1/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">I cried on my blood day</div>
+<div class="lyric-line">There was nothing that I could hold on to</div>
+<div class="lyric-line">Just a line could&#39;ve helped / Remind me of you, of you</div>
+<div class="empty-line"></div>
+<div class="lyric-line">I screamed till the blood came</div>
+<div class="lyric-line">I was living in a cloud of hope</div>
+<div class="lyric-line">Lover&#39;s kiss then they make a wish</div>
+<div class="lyric-line">To the end they pretend</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide83&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide85&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide85">
+  <div class="song-header">
+    <div class="song-badge">18</div>
+    <div class="song-info">
+      <div class="song-artist">Skunk Anansie</div>
+      <div class="song-title">Twisted</div>
+    </div>
+    <div class="slide-counter">2/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">&#39;Cause everyday (Hurts a little more)</div>
+<div class="lyric-line">And everyday (Hurts a little more)</div>
+<div class="lyric-line">And I&#39;ll do anything / Yes, I&#39;ll do anything</div>
+<div class="lyric-line">To belong, to be strong / To say, there&#39;s nothin&#39; wrong</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Everyday (Hurts a little more)</div>
+<div class="lyric-line">&#39;Cause everyday (Hurts a little more)</div>
+<div class="lyric-line">And I&#39;ll do anything / Yes I&#39;ll do anything</div>
+<div class="lyric-line">To belong, to be strong / To say there&#39;s nothing wrong</div>
+<div class="lyric-line">Everyday hurts everyday hurts / Everyday hurts, oh</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide84&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide86&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide86">
+  <div class="song-header">
+    <div class="song-badge">18</div>
+    <div class="song-info">
+      <div class="song-artist">Skunk Anansie</div>
+      <div class="song-title">Twisted</div>
+    </div>
+    <div class="slide-counter">3/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">I cried in the sunlight</div>
+<div class="lyric-line">Would I fake all the times I loved you</div>
+<div class="lyric-line">Just a play in a game / I twisted with you</div>
+<div class="lyric-line">With you, ooh</div>
+<div class="empty-line"></div>
+<div class="lyric-line">I need to believe you</div>
+<div class="lyric-line">Sacrificed all the lies we were made up</div>
+<div class="lyric-line">How we kissed then we made our wish</div>
+<div class="lyric-line">To the end, to the end</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide85&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide87&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide87">
+  <div class="song-header">
+    <div class="song-badge">18</div>
+    <div class="song-info">
+      <div class="song-artist">Skunk Anansie</div>
+      <div class="song-title">Twisted</div>
+    </div>
+    <div class="slide-counter">4/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">&#39;Cause everyday (Hurts a little more)</div>
+<div class="lyric-line">And everyday (Hurts a little more)</div>
+<div class="lyric-line">And I&#39;ll do anything / Yes, I&#39;ll do anything</div>
+<div class="lyric-line">To belong, to be strong / To say, there&#39;s nothin&#39; wrong</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Everyday (Hurts a little more)</div>
+<div class="lyric-line">&#39;Cause everyday (Hurts a little more)</div>
+<div class="lyric-line">And I&#39;ll do anything / Yes I&#39;ll do anything</div>
+<div class="lyric-line">To belong, to be strong / To say, there&#39;s nothin&#39; wrong</div>
+<div class="lyric-line">Everyday hurts, everyday hurts / Everyday hurts yea, yea, yaa</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide86&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide88&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide88">
+  <div class="song-header">
+    <div class="song-badge">18</div>
+    <div class="song-info">
+      <div class="song-artist">Skunk Anansie</div>
+      <div class="song-title">Twisted</div>
+    </div>
+    <div class="slide-counter">5/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Time made me confide in you</div>
+<div class="lyric-line">So contrived were the words you sold me</div>
+<div class="lyric-line">Now nothin&#39; can swallow the feeling so shallow inside</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide87&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide89&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide89">
+  <div class="song-header">
+    <div class="song-badge">18</div>
+    <div class="song-info">
+      <div class="song-artist">Skunk Anansie</div>
+      <div class="song-title">Twisted</div>
+    </div>
+    <div class="slide-counter">6/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">&#39;Cause everyday (Hurts a little more) / And everyday (Hurts a little more)</div>
+<div class="lyric-line">And I&#39;ll do anything / Yes I&#39;ll do anything</div>
+<div class="lyric-line">To belong, to be strong / To say, there&#39;s nothin&#39; wrong</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Everyday (Hurts a little more) / &#39;Cause everyday (Hurts a little more)</div>
+<div class="lyric-line">And I&#39;ll do anything / Yes I&#39;ll do anything</div>
+<div class="lyric-line">To belong, to be strong / To say, there&#39;s nothin&#39; wrong</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Everyday hurts (Hurts a little more)</div>
+<div class="lyric-line">Everyday hurts, everyday hurts</div>
+<div class="lyric-line">Everyday hurts a little more / Oh yea yea</div>
+<div class="lyric-line">Everyday hurts oh ho / Everyday hurts oh ho</div>
+<div class="lyric-line">Aaa aaa oh no</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide88&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide90&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide90">
+  <div class="song-header">
+    <div class="song-badge">19</div>
+    <div class="song-info">
+      <div class="song-artist">System of a Down</div>
+      <div class="song-title">Toxicity</div>
+    </div>
+    <div class="slide-counter">1/4</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Conversion, software version 7.0</div>
+<div class="lyric-line">Looking at life through the eyes of a tire hub</div>
+<div class="lyric-line">Eating seeds as a pastime activity</div>
+<div class="lyric-line">The toxicity of our city, of our city</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide89&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide91&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide91">
+  <div class="song-header">
+    <div class="song-badge">19</div>
+    <div class="song-info">
+      <div class="song-artist">System of a Down</div>
+      <div class="song-title">Toxicity</div>
+    </div>
+    <div class="slide-counter">2/4</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">New, what do you own the world?</div>
+<div class="lyric-line">How do you own disorder, disorder?</div>
+<div class="lyric-line">Now somewhere between the sacred silence</div>
+<div class="lyric-line">Sacred silence and sleep</div>
+<div class="lyric-line">Somewhere between the sacred silence and sleep</div>
+<div class="lyric-line">Disorder, disorder, disorder</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide90&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide92&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide92">
+  <div class="song-header">
+    <div class="song-badge">19</div>
+    <div class="song-info">
+      <div class="song-artist">System of a Down</div>
+      <div class="song-title">Toxicity</div>
+    </div>
+    <div class="slide-counter">3/4</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">More wood for their fires, loud neighbors</div>
+<div class="lyric-line">Flashlight reveries caught in the headlights of a truck</div>
+<div class="lyric-line">Eating seeds as a pastime activity</div>
+<div class="lyric-line">The toxicity of our city, of our city</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide91&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide93&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide93">
+  <div class="song-header">
+    <div class="song-badge">19</div>
+    <div class="song-info">
+      <div class="song-artist">System of a Down</div>
+      <div class="song-title">Toxicity</div>
+    </div>
+    <div class="slide-counter">4/4</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">New, what do you own the world?</div>
+<div class="lyric-line">How do you own disorder, disorder?</div>
+<div class="lyric-line">Now somewhere between the sacred silence and sleep</div>
+<div class="lyric-line">Disorder, disorder, disorder</div>
+<div class="empty-line"></div>
+<div class="lyric-line">New, what do you own the world?</div>
+<div class="lyric-line">How do you own disorder?</div>
+<div class="lyric-line">Now somewhere between the sacred silence and sleep</div>
+<div class="lyric-line">Disorder, disorder, disorder!</div>
+<div class="empty-line"></div>
+<div class="lyric-line">When I became the sun</div>
+<div class="lyric-line">I shone life into the man&#39;s hearts (x2)</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide92&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide94&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide94">
+  <div class="song-header">
+    <div class="song-badge">20</div>
+    <div class="song-info">
+      <div class="song-artist">Foo Fighters</div>
+      <div class="song-title">Run</div>
+    </div>
+    <div class="slide-counter">1/4</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Wake up / Run for your life with me (x2)</div>
+<div class="empty-line"></div>
+<div class="lyric-line">In another perfect life / In another perfect light</div>
+<div class="lyric-line">We run / We run / We run</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide93&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide95&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide95">
+  <div class="song-header">
+    <div class="song-badge">20</div>
+    <div class="song-info">
+      <div class="song-artist">Foo Fighters</div>
+      <div class="song-title">Run</div>
+    </div>
+    <div class="slide-counter">2/4</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">The rats are on parade / Another mad charade</div>
+<div class="lyric-line">What you gonna do?</div>
+<div class="lyric-line">The hounds are on the chase / Everything&#39;s erased</div>
+<div class="lyric-line">What you gonna do?</div>
+<div class="empty-line"></div>
+<div class="lyric-line">I need some room to breath / You can stay asleep</div>
+<div class="lyric-line">If you wanted to / They say that nothing&#39;s free</div>
+<div class="lyric-line">You can run with me / If you wanted to</div>
+<div class="lyric-line">Yeah, you can run with me / If you wanted to</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide94&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide96&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide96">
+  <div class="song-header">
+    <div class="song-badge">20</div>
+    <div class="song-info">
+      <div class="song-artist">Foo Fighters</div>
+      <div class="song-title">Run</div>
+    </div>
+    <div class="slide-counter">3/4</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Before the time runs out / There&#39;s somewhere to run</div>
+<div class="lyric-line">Wake up / Run for your life with me (x2)</div>
+<div class="empty-line"></div>
+<div class="lyric-line">In another perfect life / In another perfect light</div>
+<div class="lyric-line">We run / We run / We run / Run</div>
+</div>
+<div class="block-gap"></div>
+<div class="block">
+<div class="lyric-line">We are the nation&#39;s stakes / If everything&#39;s erased</div>
+<div class="lyric-line">What you gonna do?</div>
+<div class="lyric-line">I need some room to breathe / You can run with me</div>
+<div class="lyric-line">If you wanted to / Yeah you can run with me</div>
+<div class="lyric-line">If you wanted to</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide95&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide97&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide97">
+  <div class="song-header">
+    <div class="song-badge">20</div>
+    <div class="song-info">
+      <div class="song-artist">Foo Fighters</div>
+      <div class="song-title">Run</div>
+    </div>
+    <div class="slide-counter">4/4</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Before the time runs out / There&#39;s somewhere to run</div>
+<div class="lyric-line">Wake up / Run for your life with me (x2)</div>
+<div class="empty-line"></div>
+<div class="lyric-line">In another perfect life / In another perfect light</div>
+<div class="lyric-line">We run / We run / We run / Run</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Wake up / Run for your life with me (x2)</div>
+<div class="empty-line"></div>
+<div class="lyric-line">In another perfect life / In another perfect light</div>
+<div class="lyric-line">We run / We run / We run / Run</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide96&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide98&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide98">
+  <div class="song-header">
+    <div class="song-badge">21</div>
+    <div class="song-info">
+      <div class="song-artist">Maneskin</div>
+      <div class="song-title">Gossip</div>
+    </div>
+    <div class="slide-counter">1/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Welcome to the city of lies</div>
+<div class="lyric-line">Where everything&#39;s got a price</div>
+<div class="lyric-line">Gonna be your favorite place</div>
+<div class="lyric-line">You can be a movie star / And get everything you want</div>
+<div class="lyric-line">Just put some plastic on your face</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide97&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide99&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide99">
+  <div class="song-header">
+    <div class="song-badge">21</div>
+    <div class="song-info">
+      <div class="song-artist">Maneskin</div>
+      <div class="song-title">Gossip</div>
+    </div>
+    <div class="slide-counter">2/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">This place is a circus, you just see the surface</div>
+<div class="lyric-line">They cover shit under the rug</div>
+<div class="lyric-line">You can see they&#39;re faking / They&#39;ll never be naked</div>
+<div class="lyric-line">Just fill your drink with tonic gin</div>
+<div class="lyric-line">This is the American dream</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide98&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide100&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide100">
+  <div class="song-header">
+    <div class="song-badge">21</div>
+    <div class="song-info">
+      <div class="song-artist">Maneskin</div>
+      <div class="song-title">Gossip</div>
+    </div>
+    <div class="slide-counter">3/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">So sip the gossip, drink &#39;til you choke</div>
+<div class="lyric-line">Sip the gossip, burn down your throat</div>
+<div class="lyric-line">You&#39;re not iconic, you are just like them all</div>
+<div class="lyric-line">Don&#39;t act like you don&#39;t know</div>
+<div class="empty-line"></div>
+<div class="lyric-line">So, sip the gossip, drink &#39;til you choke</div>
+<div class="lyric-line">Sip the gossip, burn down your throat</div>
+<div class="lyric-line">You&#39;re not iconic, you are just like them all</div>
+<div class="lyric-line">Don&#39;t act like you don&#39;t know</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide99&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide101&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide101">
+  <div class="song-header">
+    <div class="song-badge">21</div>
+    <div class="song-info">
+      <div class="song-artist">Maneskin</div>
+      <div class="song-title">Gossip</div>
+    </div>
+    <div class="slide-counter">4/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Keep drinking and acting cool</div>
+<div class="lyric-line">Don&#39;t care if your day is blue</div>
+<div class="lyric-line">Nobody loves a gloomy face, just</div>
+<div class="lyric-line">Take your pills and dance all night</div>
+<div class="lyric-line">Don&#39;t think at all, that&#39;s the advice</div>
+<div class="lyric-line">So c&#39;mon, let&#39;s try, it&#39;s just a taste</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide100&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide102&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide102">
+  <div class="song-header">
+    <div class="song-badge">21</div>
+    <div class="song-info">
+      <div class="song-artist">Maneskin</div>
+      <div class="song-title">Gossip</div>
+    </div>
+    <div class="slide-counter">5/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">This place is a circus, you just see the surface</div>
+<div class="lyric-line">They cover shit under the rug</div>
+<div class="lyric-line">You can see they&#39;re faking / They&#39;ll never be naked</div>
+<div class="lyric-line">Just fill your drink with tonic gin</div>
+<div class="lyric-line">This is the American dream</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide101&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide103&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide103">
+  <div class="song-header">
+    <div class="song-badge">21</div>
+    <div class="song-info">
+      <div class="song-artist">Maneskin</div>
+      <div class="song-title">Gossip</div>
+    </div>
+    <div class="slide-counter">6/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">So sip the gossip, drink &#39;til you choke</div>
+<div class="lyric-line">Sip the gossip, burn down your throat</div>
+<div class="lyric-line">You&#39;re not iconic, you are just like them all</div>
+<div class="lyric-line">Don&#39;t act like you don&#39;t know</div>
+<div class="empty-line"></div>
+<div class="lyric-line">So, sip the gossip, drink &#39;til you choke</div>
+<div class="lyric-line">Sip the gossip, burn down your throat</div>
+<div class="lyric-line">You&#39;re not iconic, you are just like them all</div>
+<div class="lyric-line">Don&#39;t act like you don&#39;t know, oh</div>
+<div class="empty-line"></div>
+<div class="lyric-line">So sip the gossip, drink &#39;til you choke</div>
+<div class="lyric-line">Sip the gossip, burn down your throat</div>
+<div class="lyric-line">You&#39;re not iconic, you are just like them all</div>
+<div class="lyric-line">Don&#39;t act like you don&#39;t know, oh</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide102&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide104&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide104">
+  <div class="song-header">
+    <div class="song-badge">22</div>
+    <div class="song-info">
+      <div class="song-artist">Sepultura</div>
+      <div class="song-title">Roots Bloody Roots</div>
+    </div>
+    <div class="slide-counter">1/2</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Roots, bloody roots (x3)</div>
+<div class="lyric-line">Roots, bloody roooaaaaaahh!</div>
+</div>
+<div class="block-gap"></div>
+<div class="block">
+<div class="lyric-line">I believe in our fate / We don&#39;t need to fake</div>
+<div class="lyric-line">It&#39;s all we wanna be / Watch me freak!</div>
+<div class="empty-line"></div>
+<div class="lyric-line">I say, we&#39;re growing every day</div>
+<div class="lyric-line">Getting stronger in every way</div>
+<div class="lyric-line">I&#39;ll take you to a place / Where we shall find our</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide103&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide105&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide105">
+  <div class="song-header">
+    <div class="song-badge">22</div>
+    <div class="song-info">
+      <div class="song-artist">Sepultura</div>
+      <div class="song-title">Roots Bloody Roots</div>
+    </div>
+    <div class="slide-counter">2/2</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Roots, bloody roots (x4)</div>
+</div>
+<div class="block-gap"></div>
+<div class="block">
+<div class="lyric-line">Rain, bring me the strength / To get to another day</div>
+<div class="lyric-line">And all I want to see / Set us free</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Why? Can&#39;t you see? / Can&#39;t you feel?</div>
+<div class="lyric-line">This is real, aaah!</div>
+<div class="empty-line"></div>
+<div class="lyric-line">I pray, we don&#39;t need to change</div>
+<div class="lyric-line">Our ways to be saved / That all we wanna be</div>
+<div class="lyric-line">Watch us freak</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide104&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide106&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide106">
+  <div class="song-header">
+    <div class="song-badge">23</div>
+    <div class="song-info">
+      <div class="song-artist">Phil Collins</div>
+      <div class="song-title">Easy Lover</div>
+    </div>
+    <div class="slide-counter">1/5</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Easy lover / She&#39;ll get a hold on you, believe it</div>
+<div class="lyric-line">Like no other / Before you know it, you&#39;ll be on your knees</div>
+<div class="empty-line"></div>
+<div class="lyric-line">She&#39;s an easy lover</div>
+<div class="lyric-line">She&#39;ll take your heart, but you won&#39;t feel it</div>
+<div class="lyric-line">She&#39;s like no other</div>
+<div class="lyric-line">And I&#39;m just trying to make you see</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide105&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide107&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide107">
+  <div class="song-header">
+    <div class="song-badge">23</div>
+    <div class="song-info">
+      <div class="song-artist">Phil Collins</div>
+      <div class="song-title">Easy Lover</div>
+    </div>
+    <div class="slide-counter">2/5</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">She&#39;s the kind of girl you dream of / Dream of keeping hold of</div>
+<div class="lyric-line">You&#39;d better forget it / You&#39;ll never get it</div>
+<div class="empty-line"></div>
+<div class="lyric-line">She will play around and leave you / Leave you and deceive you</div>
+<div class="lyric-line">Better forget it / Oh, you&#39;ll regret it</div>
+<div class="empty-line"></div>
+<div class="lyric-line">No, you&#39;ll never change her, so leave it, leave it</div>
+<div class="lyric-line">Get out quick &#39;cause seeing is believing</div>
+<div class="lyric-line">It&#39;s the only way / You&#39;ll ever know, oh</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide106&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide108&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide108">
+  <div class="song-header">
+    <div class="song-badge">23</div>
+    <div class="song-info">
+      <div class="song-artist">Phil Collins</div>
+      <div class="song-title">Easy Lover</div>
+    </div>
+    <div class="slide-counter">3/5</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">She&#39;s an easy lover / She&#39;ll get a hold on you, believe it</div>
+<div class="lyric-line">Like no other / Before you know it, you&#39;ll be on your knees</div>
+<div class="empty-line"></div>
+<div class="lyric-line">She&#39;s an easy lover</div>
+<div class="lyric-line">She&#39;ll take your heart, but you won&#39;t feel it</div>
+<div class="lyric-line">She&#39;s like no other</div>
+<div class="lyric-line">And I&#39;m just trying to make you see</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide107&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide109&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide109">
+  <div class="song-header">
+    <div class="song-badge">23</div>
+    <div class="song-info">
+      <div class="song-artist">Phil Collins</div>
+      <div class="song-title">Easy Lover</div>
+    </div>
+    <div class="slide-counter">4/5</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">You&#39;re the one that wants to hold her / Hold her and control her</div>
+<div class="lyric-line">You&#39;d better forget it / You&#39;ll never get it</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Oh, she&#39;ll say that there&#39;s no other / &#39;Til she finds another</div>
+<div class="lyric-line">Better forget it / Oh, you&#39;ll regret it</div>
+<div class="empty-line"></div>
+<div class="lyric-line">And don&#39;t try to change her, just leave it, leave it</div>
+<div class="lyric-line">You&#39;re not the only one, ooh, seeing is believing</div>
+<div class="lyric-line">It&#39;s the only way / You&#39;ll ever know, oh</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide108&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide110&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide110">
+  <div class="song-header">
+    <div class="song-badge">23</div>
+    <div class="song-info">
+      <div class="song-artist">Phil Collins</div>
+      <div class="song-title">Easy Lover</div>
+    </div>
+    <div class="slide-counter">5/5</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Now don&#39;t try to change her, just leave it, leave it</div>
+<div class="lyric-line">You&#39;re not the only one, &#39;cause seeing is believing</div>
+<div class="lyric-line">It&#39;s the only way / You&#39;ll ever know, oh</div>
+</div>
+<div class="block-gap"></div>
+<div class="block">
+<div class="lyric-line">She&#39;s an easy lover (x4)</div>
+<div class="empty-line"></div>
+<div class="lyric-line">She&#39;ll get a hold on you / She&#39;ll take your heart</div>
+<div class="lyric-line">She&#39;s like no other</div>
+<div class="lyric-line">And I&#39;m just trying to make you see</div>
+<div class="empty-line"></div>
+<div class="lyric-line">She&#39;s an easy lover / She&#39;ll get a hold on you, believe it</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide109&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide111&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide111">
+  <div class="song-header">
+    <div class="song-badge">24</div>
+    <div class="song-info">
+      <div class="song-artist">De Palmas</div>
+      <div class="song-title">Une Seule Vie</div>
+    </div>
+    <div class="slide-counter">1/3</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Marcher dans le sable / Se sentir coupable</div>
+<div class="lyric-line">Dans les herbes hautes / C&#39;est sûr tout est de ma faute</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Savoir dire tant pis / Avoir juste envie</div>
+<div class="lyric-line">Rester dans son lit / Tout ça m&#39;est interdit</div>
+</div>
+<div class="block-gap"></div>
+<div class="block">
+<div class="lyric-line">Il faut que quelqu&#39;un m&#39;aide / Je n&#39;ai qu&#39;une seule vie</div>
+<div class="lyric-line">À trouver le remède / Je n&#39;ai qu&#39;une seule vie</div>
+<div class="lyric-line">Chaque jour cette pensée m&#39;obsède / Je n&#39;ai qu&#39;une seule vie</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide110&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide112&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide112">
+  <div class="song-header">
+    <div class="song-badge">24</div>
+    <div class="song-info">
+      <div class="song-artist">De Palmas</div>
+      <div class="song-title">Une Seule Vie</div>
+    </div>
+    <div class="slide-counter">2/3</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Faire comme tout le monde / Entrer dans la ronde</div>
+<div class="lyric-line">Surtout pas de vagues / D&#39;ici personne ne s&#39;évade</div>
+</div>
+<div class="block-gap"></div>
+<div class="block">
+<div class="lyric-line">Il faut que quelqu&#39;un m&#39;aide / Je n&#39;ai qu&#39;une seule vie</div>
+<div class="lyric-line">À trouver le remède / Je n&#39;ai qu&#39;une seule vie</div>
+<div class="lyric-line">Chaque jour cette pensée m&#39;obsède / Je n&#39;ai qu&#39;une seule vie</div>
+</div>
+<div class="block-gap"></div>
+<div class="block">
+<div class="lyric-line">Inquiet, soucieux, honnête jour et nuit</div>
+<div class="lyric-line">Voilà ce qu&#39;est devenue ma vie</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide111&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide113&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide113">
+  <div class="song-header">
+    <div class="song-badge">24</div>
+    <div class="song-info">
+      <div class="song-artist">De Palmas</div>
+      <div class="song-title">Une Seule Vie</div>
+    </div>
+    <div class="slide-counter">3/3</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Il faut que quelqu&#39;un m&#39;aide / Je n&#39;ai qu&#39;une seule vie</div>
+<div class="lyric-line">À trouver le remède / Je n&#39;ai qu&#39;une seule vie</div>
+<div class="lyric-line">Chaque jour cette pensée m&#39;obsède</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide112&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide114&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide114">
+  <div class="song-header">
+    <div class="song-badge">25</div>
+    <div class="song-info">
+      <div class="song-artist">Rage Against The Machine</div>
+      <div class="song-title">Bombtrack</div>
+    </div>
+    <div class="slide-counter">1/5</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Uh  Hey yo, it&#39;s just another bombtrack (x2)</div>
+<div class="lyric-line">Uh  It goes a-1, 2, 3</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide113&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide115&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide115">
+  <div class="song-header">
+    <div class="song-badge">25</div>
+    <div class="song-info">
+      <div class="song-artist">Rage Against The Machine</div>
+      <div class="song-title">Bombtrack</div>
+    </div>
+    <div class="slide-counter">2/5</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">And it&#39;s just another bombtrack</div>
+<div class="lyric-line">And suckers be thinkin&#39; that they can fake this</div>
+<div class="lyric-line">But I&#39;m a-drop it at a higher level</div>
+<div class="lyric-line">&#39;Cause I&#39;m inclined to stoop down / Hand out some beatdowns</div>
+<div class="lyric-line">Cold run a train on punk ho&#39;s that think they run the game</div>
+<div class="lyric-line">But I learned to burn that bridge and delete</div>
+<div class="lyric-line">Those who compete at a level that&#39;s obsolete</div>
+<div class="lyric-line">Instead, I warm my hands upon the flames of the flag</div>
+<div class="lyric-line">So recall our downfall and the businesses that burned us all</div>
+<div class="lyric-line">See through the news and views that twist reality</div>
+<div class="lyric-line">Enough, I call the bluff for manifest destiny</div>
+<div class="lyric-line">Landlords and power whores on my people they took turns</div>
+<div class="lyric-line">Dispute the suits I ignite and the watch &#39;em burn</div>
+<div class="lyric-line">With the thoughts from a militant mind</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide114&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide116&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide116">
+  <div class="song-header">
+    <div class="song-badge">25</div>
+    <div class="song-info">
+      <div class="song-artist">Rage Against The Machine</div>
+      <div class="song-title">Bombtrack</div>
+    </div>
+    <div class="slide-counter">3/5</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Hardline, hardline after hardline</div>
+<div class="lyric-line">Landlords and power whores on my people they took turns</div>
+<div class="lyric-line">Dispute the suits I ignite and the watch &#39;em burn</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Burn, burn, yes, you&#39;re gonna burn (x8)</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide115&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide117&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide117">
+  <div class="song-header">
+    <div class="song-badge">25</div>
+    <div class="song-info">
+      <div class="song-artist">Rage Against The Machine</div>
+      <div class="song-title">Bombtrack</div>
+    </div>
+    <div class="slide-counter">4/5</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">It goes a 1, 2, 3 / Another funky radical bombtrack</div>
+<div class="lyric-line">Started as a sketch in my notebook</div>
+<div class="lyric-line">And now dope hooks make punks take another look</div>
+<div class="lyric-line">My thoughts you hear, and you begin to fear</div>
+<div class="lyric-line">That your card will get pulled if you interfere</div>
+<div class="lyric-line">With the thoughts from a militant, militant mind</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Hardline, hardline after hardline</div>
+<div class="lyric-line">Landlords and power whores on my people they took turns</div>
+<div class="lyric-line">Dispute the suits I ignite and the watch &#39;em burn</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide116&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide118&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide118">
+  <div class="song-header">
+    <div class="song-badge">25</div>
+    <div class="song-info">
+      <div class="song-artist">Rage Against The Machine</div>
+      <div class="song-title">Bombtrack</div>
+    </div>
+    <div class="slide-counter">5/5</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Burn, burn, yes, you&#39;re gonna burn (x8)</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Burn</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Hey yo, it&#39;s just another bombtrack  Yeah</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Burn, burn, yes, you&#39;re gonna burn (x8)</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Burn</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide117&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide119&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide119">
+  <div class="song-header">
+    <div class="song-badge">26</div>
+    <div class="song-info">
+      <div class="song-artist">Pantera</div>
+      <div class="song-title">Cowboys from Hell</div>
+    </div>
+    <div class="slide-counter">1/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Oh, come on!</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Under the lights where we stand tall</div>
+<div class="lyric-line">Nobody touches us at all</div>
+<div class="lyric-line">Showdown, shootout, spread fear within, without</div>
+<div class="lyric-line">We&#39;re gonna take what&#39;s ours to have</div>
+<div class="lyric-line">Spread the word throughout the land</div>
+<div class="lyric-line">They say bad guys wear black / We&#39;re tagged and can&#39;t turn back</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide118&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide120&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide120">
+  <div class="song-header">
+    <div class="song-badge">26</div>
+    <div class="song-info">
+      <div class="song-artist">Pantera</div>
+      <div class="song-title">Cowboys from Hell</div>
+    </div>
+    <div class="slide-counter">2/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">You see us comin&#39;</div>
+<div class="lyric-line">And you all together run for cover</div>
+<div class="lyric-line">We&#39;re taking over this town</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide119&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide121&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide121">
+  <div class="song-header">
+    <div class="song-badge">26</div>
+    <div class="song-info">
+      <div class="song-artist">Pantera</div>
+      <div class="song-title">Cowboys from Hell</div>
+    </div>
+    <div class="slide-counter">3/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Here we come, reach for your gun</div>
+<div class="lyric-line">And you better listen well, my friend, you see</div>
+<div class="lyric-line">It&#39;s been slowed down below</div>
+<div class="lyric-line">Aimed at you, we&#39;re the cowboys from hell</div>
+<div class="lyric-line">Deed is done, again we&#39;ve won</div>
+<div class="lyric-line">Ain&#39;t talking no tall tales, friend</div>
+<div class="lyric-line">&#39;Cause high noon, your doom</div>
+<div class="lyric-line">Comin&#39; for you, we&#39;re the cowboys from hell</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide120&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide122&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide122">
+  <div class="song-header">
+    <div class="song-badge">26</div>
+    <div class="song-info">
+      <div class="song-artist">Pantera</div>
+      <div class="song-title">Cowboys from Hell</div>
+    </div>
+    <div class="slide-counter">4/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Oh, pillage the village, trash the scene</div>
+<div class="lyric-line">But better not take it out on me</div>
+<div class="lyric-line">&#39;Cause a ghost town is found / Where your city used to be</div>
+<div class="lyric-line">So out of the darkness and into the light</div>
+<div class="lyric-line">Sparks fly everywhere in sight</div>
+<div class="lyric-line">From my double barrel, 12-gauge</div>
+<div class="lyric-line">Can&#39;t lock me in your cage</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide121&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide123&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide123">
+  <div class="song-header">
+    <div class="song-badge">26</div>
+    <div class="song-info">
+      <div class="song-artist">Pantera</div>
+      <div class="song-title">Cowboys from Hell</div>
+    </div>
+    <div class="slide-counter">5/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">You see us comin&#39;</div>
+<div class="lyric-line">And you all together run for cover</div>
+<div class="lyric-line">We&#39;re taking over this town</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide122&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn" onclick="showSlide(&#39;slide124&#39;)">Suiv. &#9654;</button>
+  </div>
+</div>
+<div class="page" id="slide124">
+  <div class="song-header">
+    <div class="song-badge">26</div>
+    <div class="song-info">
+      <div class="song-artist">Pantera</div>
+      <div class="song-title">Cowboys from Hell</div>
+    </div>
+    <div class="slide-counter">6/6</div>
+  </div>
+  <div class="separator"></div>
+  <div class="lyrics-area">
+    <div class="block">
+<div class="lyric-line">Here we come, reach for your gun</div>
+<div class="lyric-line">And you better listen well, my friend, you see</div>
+<div class="lyric-line">It&#39;s been slowed down below</div>
+<div class="lyric-line">Aimed at you, we&#39;re the cowboys from hell</div>
+<div class="lyric-line">Deed is done, again we&#39;ve won / Ain&#39;t talking no tall tales, friend</div>
+<div class="lyric-line">&#39;Cause high noon, your doom</div>
+<div class="lyric-line">Comin&#39; for you, we&#39;re the cowboys from hell</div>
+<div class="empty-line"></div>
+<div class="lyric-line">Here we come, reach for your gun</div>
+<div class="lyric-line">Aimed at you, we&#39;re the cowboys from hell</div>
+<div class="lyric-line">Deed is done, again we&#39;ve won</div>
+<div class="lyric-line">&#39;Cause high noon, your doom</div>
+<div class="lyric-line">Comin&#39; for you, we&#39;re the cowboys from hell, ah</div>
+<div class="lyric-line">Step aside for the cowboys from hell</div>
+</div>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn" onclick="showSlide(&#39;slide123&#39;)">&#9664; Préc.</button>
+    <button class="nav-btn nav-center" onclick="showSlide(&#39;index&#39;)">&#9835; Liste</button>
+    <button class="nav-btn disabled">Suiv. &#9654;</button>
+  </div>
+</div>
+
+<script>
+function showSlide(id) {
+  document.querySelectorAll('.page').forEach(function(p) {
+    p.classList.remove('active');
+  });
+  var target = document.getElementById(id);
+  if (target) {
+    target.classList.add('active');
+    // scroll lyrics to top
+    var la = target.querySelector('.lyrics-area');
+    if (la) la.scrollTop = 0;
+    var il = target.querySelector('.index-list');
+    if (il) il.scrollTop = 0;
+  }
+}
+
+// Keyboard navigation (for testing on desktop)
+document.addEventListener('keydown', function(e) {
+  var active = document.querySelector('.page.active');
+  if (!active) return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+    var next = active.querySelector('.nav-btn:last-child');
+    if (next && !next.classList.contains('disabled')) next.click();
+  }
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+    var prev = active.querySelector('.nav-btn:first-child');
+    if (prev && !prev.classList.contains('disabled')) prev.click();
+  }
+  if (e.key === 'Escape' || e.key === 'Home') {
+    showSlide('index');
+  }
+});
+</script>
+</body>
+</html>
